@@ -1,0 +1,88 @@
+# 0) 环境与依赖（已在 qwen3vl 中验证）
+conda activate qwen3vl
+pip install "ag2[openai]" joblib retry
+
+# 1) 启动本地 Qwen3-VL-8B（GT pages 需要多图，image 限制不要设为 1）
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=0 \
+vllm serve ~/.cache/modelscope/hub/models/Qwen/Qwen3-VL-8B-Instruct \
+  --served-model-name Qwen/Qwen3-VL-8B-Instruct \
+  --host 127.0.0.1 \
+  --port 8000 \
+  --dtype bfloat16 \
+  --gpu-memory-utilization 0.80 \
+  --max-model-len 32768 \
+  --limit-mm-per-prompt.image 50 \
+  --limit-mm-per-prompt.video 0 \
+  --trust-remote-code
+
+# 2) 本地 vllm API key 占位文件
+printf "EMPTY\n" > local_vllm_api_key
+
+# 3) 先做 1 条样本 smoke test
+PYTHONPATH=. python modules/step03_target_page_qa.py \
+  --input_file data/MMLongBench/samples.json \
+  --data_base_path data/MMLongBench/documents \
+  --output_file outputs/qwen3vl8b_gtpages/smoke_1_qwenenv.jsonl \
+  --model Qwen/Qwen3-VL-8B-Instruct \
+  --base_url http://127.0.0.1:8000/v1 \
+  --api_key_file ./local_vllm_api_key \
+  --use_golden_retrieval \
+  --n_jobs 1 \
+  --subsample 1 \
+  --max_pages 20 \
+  --max_tokens 512
+
+# 4) GT pages 全量复现（推荐）
+PYTHONPATH=. python modules/step03_target_page_qa.py \
+  --input_file data/MMLongBench/samples.json \
+  --data_base_path data/MMLongBench/documents \
+  --output_file outputs/qwen3vl8b_gtpages/results.jsonl \
+  --model Qwen/Qwen3-VL-8B-Instruct \
+  --base_url http://127.0.0.1:8000/v1 \
+  --api_key_file ./local_vllm_api_key \
+  --use_golden_retrieval \
+  --n_jobs 1 \
+  --max_pages 20
+
+# 5) 只补跑剩下的 221 个 Not answerable（保持 GT pages）
+python scripts/build_notanswerable_subset.py \
+  --input_file data/MMLongBench/samples.json \
+  --output_file data/MMLongBench/samples_notanswerable_221.json
+
+PYTHONPATH=. python modules/step03_target_page_qa.py \
+  --input_file data/MMLongBench/samples_notanswerable_221.json \
+  --data_base_path data/MMLongBench/documents \
+  --output_file outputs/qwen3vl8b_gtpages/results_notanswerable_221.jsonl \
+  --model Qwen/Qwen3-VL-8B-Instruct \
+  --base_url http://127.0.0.1:8000/v1 \
+  --api_key_file ./local_vllm_api_key \
+  --use_golden_retrieval \
+  --add_notanswerable \
+  --n_jobs 1 \
+  --max_pages 20
+
+# 6) 合并 852 + 221 => 1073（按 doc_id+question+evidence_pages，避免重复 key 丢样本）
+python scripts/merge_gtpages_results.py \
+  --base_file outputs/qwen3vl8b_gtpages/results.jsonl \
+  --extra_file outputs/qwen3vl8b_gtpages/results_notanswerable_221.jsonl \
+  --output_file outputs/qwen3vl8b_gtpages/results_full_1073.jsonl
+
+# 7) 用 .env 里的评估 API 跑全量评估（包含 Not answerable）
+set -a
+source .env.evaluate_simpledoc
+set +a
+printf "%s\n" "$EVAL_LLM_API_KEY" > outputs/qwen3vl8b_gtpages/eval_api_key
+
+PYTHONPATH=. python evaluation/evaluate_responses.py \
+  --results_file outputs/qwen3vl8b_gtpages/results_full_1073.jsonl \
+  --ground_truth_file data/MMLongBench/samples.json \
+  --output_file outputs/qwen3vl8b_gtpages/eval_full_1073.jsonl \
+  --model "$EVAL_LLM_MODEL" \
+  --base_url "$EVAL_LLM_SERVER" \
+  --api_key_file outputs/qwen3vl8b_gtpages/eval_api_key \
+  --add_notanswerable \
+  --n_jobs 1
+
+# 8) 统计 SIN / MUL / UNA ACC
+python evaluation/calc_sin_mul_una.py \
+  --eval_results_file outputs/qwen3vl8b_gtpages/eval_full_1073.jsonl

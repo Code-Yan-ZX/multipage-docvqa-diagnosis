@@ -1,0 +1,20 @@
+{
+  "feature_names": [
+    "top1_score",
+    "top2_score",
+    "top3_mean",
+    "top_margin",
+    "score_std",
+    "num_relevant_pages",
+    "num_candidates",
+    "table_ratio",
+    "figure_ratio",
+    "title_ratio",
+    "route_table_or_stat",
+    "route_global_overview",
+    "route_default_page",
+    "question_has_number",
+    "question_len_tokens"
+  ],
+  "n_features": 15
+}

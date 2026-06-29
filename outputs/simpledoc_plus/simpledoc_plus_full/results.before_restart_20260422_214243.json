@@ -1,0 +1,122 @@
+[
+  {
+    "experiment_id": "simpledoc_plus_full",
+    "input": {
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "According to the report, how do 5% of the Latinos see economic upward mobility for their children?",
+      "answer": "Less well-off",
+      "evidence_pages": "[5]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Str",
+      "retrieval-query": "According to the report, 5% of the Latinos view economic upward mobility for their children in a certain way.",
+      "retrieval-key": "5% of the Latinos, economic upward mobility, for their children",
+      "qwen_retrieval-key": "5%, Latinos, economic upward mobility, children",
+      "qwen_retrieval-query": "According to the report, 5% of the Latinos perceive economic upward mobility for their children in a certain way."
+    },
+    "qa_candidate_answer": "",
+    "qa_response_type": "no_response",
+    "qa_raw_response": "",
+    "final_decision_label": "answerable",
+    "final_response_text": "",
+    "final_answer": "",
+    "document_summary": "The document explores Latino economic optimism, including perceptions of financial mobility for their children. Key pages mention that 5% of Latinos expect their children to be less well off financially than themselves, as highlighted in a pie chart (Page 5) and a detailed subgroup analysis (Page 17). To address the query, focus on pages discussing economic mobility expectations, particularly those referencing the 5% figure and demographic breakdowns. Prioritize examining visual data (e.g., pie charts) and tabular summaries that explicitly segment responses by economic outlook for children. Cross-referencing these pages with methodological details (e.g., Page 19) will confirm the statistical reliability of the 5% figure.",
+    "raw_topk_pages": [
+      5,
+      17
+    ],
+    "reranked_topk_pages": [
+      5,
+      17
+    ],
+    "qa_input_pages": [
+      5,
+      17
+    ],
+    "relevant_pages": [
+      5,
+      17
+    ],
+    "page_scores": {
+      "5": 0.916667,
+      "17": 0.216667
+    },
+    "rerank_debug": {
+      "enabled": true,
+      "pages": [
+        5,
+        17
+      ],
+      "page_scores": {
+        "5": 0.916667,
+        "17": 0.216667
+      },
+      "feature_breakdown": {
+        "5": {
+          "retrieval_rank": 1.0,
+          "token_overlap": 0.777778,
+          "entity_match": 0.5,
+          "numeric_match": 1.0,
+          "title_caption_match": 0.5,
+          "combined_score": 0.916667
+        },
+        "17": {
+          "retrieval_rank": 0.0,
+          "token_overlap": 0.777778,
+          "entity_match": 0.5,
+          "numeric_match": 1.0,
+          "title_caption_match": 0.5,
+          "combined_score": 0.216667
+        }
+      },
+      "weights": {
+        "retrieval_rank": 0.7,
+        "token_overlap": 0.15,
+        "entity_match": 0.08,
+        "numeric_match": 0.05,
+        "title_caption_match": 0.02
+      }
+    },
+    "local_expansion_trace": {
+      "enabled": true,
+      "triggered": false,
+      "reason": "multihop_only_guard",
+      "is_multihop_question": false,
+      "multihop_reasons": [],
+      "seed_page": 5,
+      "seed_confidence": 0.916667,
+      "added_pages": []
+    },
+    "selected_page_summaries": {
+      "5": "<summary>\nThe page presents findings from the 2015 National Survey of Latinos conducted by the Pew Research Center, highlighting optimism among Latino adults regarding their family’s financial future and their children’s economic prospects. Sixty-one percent expect their family’s financial situation to improve, up from 56% in 2008, while 72% believe their children will be better off financially than they are now—a figure consistent with 75% in 2009. The survey included 1,500 adults and was conducted via bilingual telephone interviews from October 21 to November 30, 2015, with a margin of error of ±3.3 percentage points. The text also emphasizes the growing economic influence of Latinos, noting they numbered 55.3 million in 2014, accounted for 43.4% of total U.S. job growth between 2009 and 2013, and had a purchasing power of $1.3 trillion in 2014—higher than blacks ($1.1 trillion) and Asians ($770 billion).\n\n<figure_summary>Figure: A pie chart titled “Latinos see economic upward mobility for their children” displays the percentage of Latinos who say their children will be financially better off, about the same, or less well off than they are now. The chart shows 72% expect their children to be better off (largest brown segment), 16% expect them to be about the same (gray segment), and 5% expect them to be less well off (light orange segment). The note clarifies that responses of “Don’t have children/don’t plan to have children” and “Don’t know/refused” are not labeled but included in the data. The source is the National Survey of Latinos conducted Oct. 21–Nov. 30, 2015.</figure_summary>\n\nThe page includes a footnote indicating that the 72% figure is little changed from 2009, when 75% of Latino adults ages 26 and older held the same expectation. The Pew Research Center logo and website (www.pewresearch.org) are displayed at the bottom.\n</summary>",
+      "17": "<summary>\nThis page from the Pew Research Center report highlights Latinos' optimism regarding their children’s financial future, with 72% of Hispanic adults expecting their children to be better off financially than themselves. The text notes that this optimism varies by generation, age, and education level. Immigrant adults (75%) are slightly more optimistic than U.S.-born adults (70%), while younger Latinos (ages 18–29) are more optimistic (75%) than older Latinos (52% among those 65+). Educational attainment also influences outlooks, with high school graduates (79%) being more optimistic than those with some college experience (69%). \n\n<table_summary>Table: \"Most Latinos optimistic about their children’s financial future\" — This bar chart displays the percentage of Latinos who believe their children will be less well-off, better off, or about the same financially compared to themselves, broken down by demographic categories including generation, gender, education, and age. For example, 72% of all Hispanics expect their children to be better off, while only 5% expect them to be less well-off. The chart reveals that optimism is highest among high school graduates (79%) and youngest adults (75% for ages 18–29), and lowest among those aged 65 and older (52%).</table_summary>\n\nThe data is sourced from the National Survey of Latinos conducted in October–November 2015, and the note clarifies that responses indicating “Don’t have children/Don’t plan to have children” or “Don’t know/refused” were excluded. The overall tone of the page emphasizes a strong belief in upward economic mobility across most Latino subgroups, despite some variation by age and education.\n</summary>"
+    },
+    "verifier_signals": {
+      "enabled": true,
+      "mode": "score_based",
+      "qa_response_type": "no_response",
+      "qa_abstain_hint": true,
+      "conflict_hint_from_qa_text": false,
+      "keyword_coverage": 0.888889,
+      "entity_hit": 0.5,
+      "numeric_hit": 1.0,
+      "answer_in_evidence": 0.5,
+      "answer_number_supported": 0.5,
+      "numeric_needed": true,
+      "retrieval_top_gap_available": true,
+      "top1_score": 0.916667,
+      "top2_score": 0.216667,
+      "distinct_evidence_number_count": 30,
+      "numeric_spread_risk": false,
+      "missing_signals": []
+    },
+    "verifier_scores": {
+      "answerable_score": 0.511111,
+      "insufficient_score": 0.413889,
+      "conflict_score": 0.0,
+      "answerable_threshold": 0.45,
+      "insufficient_threshold": 0.8,
+      "conflict_threshold": 0.85
+    }
+  }
+]

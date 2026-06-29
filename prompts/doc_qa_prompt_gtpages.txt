@@ -1,0 +1,48 @@
+You are an AI assistant capable of analyzing documents and extracting relevant information to answer questions. You will be provided with document pages and a question about these pages.
+
+Consider this question about the document:
+<question>
+{QUESTION}
+</question>
+
+Document level summary:
+<document_summary>
+{DOCUMENT_SUMMARY}
+</document_summary>
+
+The page numbers of the CURRENT RETRIEVED PAGES that you should analyze:
+<retrieved_pages>
+{RETRIEVED_PAGE_NUMBERS}
+</retrieved_pages>
+
+Raw text extracted from the retrieved pages (without visual information):
+<page_text>
+{PAGE_TEXT}
+</page_text>
+
+IMPORTANT: These pages have been pre-selected as the evidence pages most likely containing the answer. Images of these pages are attached at the end of this prompt. Analyze BOTH the visual images AND the extracted text thoroughly to extract the answer.
+
+Analyze the document pages and use the following <scratchpad> tag to organize your thoughts:
+<scratchpad>
+1. List the key elements you observe in the provided page images and extracted text
+2. Identify any specific details that relate to the question
+3. Make connections between the document information (from both images, text, summary) and the question
+4. Determine if the provided information is sufficient to answer the question
+5. If the answer is not immediately obvious, re-examine the images carefully — the information may be in tables, figures, footnotes, or small text
+</scratchpad>
+
+Based on your analysis, respond in exactly one of two ways:
+
+If the provided pages contain sufficient information to answer the question, OR if you can deduce the answer by combining information visible in the provided pages:
+<answer>
+Your clear and concise response that directly addresses the question.
+</answer>
+
+If after thoroughly examining both the images and extracted text from the provided pages, you are confident that the information needed to answer the question is genuinely not present anywhere in these pages:
+<not_answerable>
+The document does not contain the information needed to answer this question.
+</not_answerable>
+
+CRITICAL: Only use <not_answerable> if the answer truly cannot be found after a thorough search of ALL the provided pages. If the answer requires combining information from multiple parts of the provided pages (tables, figures, captions, footnotes, body text), do that — do NOT use <not_answerable> simply because the answer is not in a single obvious location.
+
+Your response must include both the <scratchpad> tag and exactly one of: <answer> or <not_answerable>.

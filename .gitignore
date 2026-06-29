@@ -1,0 +1,57 @@
+# Datasets — obtain from upstream sources, not committed
+/data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.cache/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# API keys / env — NEVER commit
+.api_key
+.deepseek_api_key
+.eval_api_key
+.env
+.env.*
+*_api_key
+*api_key*
+local_vllm_api_key
+zcjgpt_api_key
+deepinfrakey
+openaikey
+
+# Backups
+*.bak
+*.orig
+*.rej
+
+# IDE / editor / OS
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Large precomputed artifacts — regenerate via preprocess/
+data/MMLongBench/embeddings/
+data/MMLongBench/summary/
+data/MMLongBench/query_top_pages/
+data/LongDocURL/embeddings/
+data/FetaTab/embeddings/
+data/PaperTab/embeddings/
+
+# Oversized indexes (exceed GitHub 100MB limit) — regenerate via scripts/preprocess_aamr.sh
+outputs/aamr/indexes/block_region_index.json
+
+# Personal notes — do not publish
+CLAUDE.md
+2506.14035v1.pdf

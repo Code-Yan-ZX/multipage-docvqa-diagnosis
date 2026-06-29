@@ -1,0 +1,922 @@
+[
+  {
+    "input": {
+      "doc_id": "PG_20.07.30_U.S.-Views-China_final.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "Assume that after July 2020, the percentage of Republicans who believe \"China is an enemy of the U.S.\" increased by 10 percentage points, while the percentage of Democrats remained the same.  What would be the difference in the percentage between Republicans and Democrats at that time?",
+      "answer": "29%",
+      "evidence_pages": "[7]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Float",
+      "retrieval-query": "After July 2020, there was a change in the perspective of Republicans regarding \"China as an enemy of the U.S.\" by a certain amount, while the perspective of Democrats stayed consistent, affecting the difference between the two groups at an unspecified level.",
+      "retrieval-key": "percentage of Republicans, believe \"China is an enemy of the U.S.\", increased by 10 percentage points, percentage of Democrats, remained the same, difference in the percentage, between Republicans and Democrats, at that time",
+      "qwen_retrieval-key": "Republicans, percentage, increased, 10 percentage points, Democrats, difference",
+      "qwen_retrieval-query": "After July 2020, the gap in percentage between Republicans and Democrats regarding the belief that \"China is an enemy of the U.S.\" changed for some unspecified reason."
+    },
+    "final_answer": "The document does not contain sufficient evidence to answer the question.",
+    "relevant_pages": [
+      17,
+      15,
+      19,
+      10,
+      7,
+      14,
+      9,
+      18
+    ],
+    "document_summary": "",
+    "evidence_candidates": [
+      {
+        "page_id": 17,
+        "block_id": "page_17",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.8,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 15,
+        "block_id": "page_15",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.6687996530601343,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 19,
+        "block_id": "page_19",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.5768235245792483,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 10,
+        "block_id": "page_10",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.5760190124420999,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 7,
+        "block_id": "page_7",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.49938339835632084,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 14,
+        "block_id": "page_14",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.3823198530994231,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 9,
+        "block_id": "page_9",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.35260619915286484,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 18,
+        "block_id": "page_18",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.33550087951736085,
+        "source_type": "page",
+        "block_type": "body"
+      }
+    ],
+    "mode": "baseline_aamr_no_verifier",
+    "retrieval_route": "table_or_stat",
+    "verifier_probs": {
+      "sufficient": 0.0,
+      "insufficient": 0.0,
+      "contradictory": 0.0
+    },
+    "calibrated_score": 1.0,
+    "abstain_decision": false,
+    "abstain_reason": "baseline_no_verifier",
+    "qa_response_type": "no_response",
+    "qa_raw_response": ""
+  },
+  {
+    "input": {
+      "doc_id": "2311.16502v3.pdf",
+      "doc_type": "Academic paper",
+      "question": "How many cases are successful in Pages 65-70?",
+      "answer": "4",
+      "evidence_pages": "[65, 66, 67, 70]",
+      "evidence_sources": "['Figure']",
+      "answer_format": "Int",
+      "retrieval-query": "There are a certain number of successful cases on Pages 65-70 for various reasons.",
+      "retrieval-key": "cases, successful, Pages 65-70",
+      "qwen_retrieval-key": "cases, successful, Pages 65-70",
+      "qwen_retrieval-query": "On Pages 65-70, there are some successful cases for an unspecified number of instances."
+    },
+    "final_answer": "The document does not contain sufficient evidence to answer the question.",
+    "relevant_pages": [
+      79,
+      20,
+      21,
+      36,
+      39,
+      78,
+      13,
+      44
+    ],
+    "document_summary": "",
+    "evidence_candidates": [
+      {
+        "page_id": 79,
+        "block_id": "page_79",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 1.6598347601515155,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 20,
+        "block_id": "page_20",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 1.238237383171849,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 21,
+        "block_id": "page_21",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 1.1966829918106399,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 79,
+        "block_id": "b79_3",
+        "bbox": [
+          88.4576416015625,
+          351.898681640625,
+          505.77886962890625,
+          532.701904296875
+        ],
+        "score": 1.022912313963305,
+        "source_type": "block",
+        "block_type": "table"
+      },
+      {
+        "page_id": 36,
+        "block_id": "page_36",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.6891983966269623,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 39,
+        "block_id": "page_39",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.6420242215077276,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 78,
+        "block_id": "page_78",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.6001000108447948,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 13,
+        "block_id": "page_13",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.5630980640536609,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 44,
+        "block_id": "page_44",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.5438547466964003,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 36,
+        "block_id": "b36_4",
+        "bbox": [
+          88.93680572509766,
+          554.7450561523438,
+          327.412353515625,
+          566.0072631835938
+        ],
+        "score": 0.5170991983134812,
+        "source_type": "block",
+        "block_type": "table"
+      },
+      {
+        "page_id": 13,
+        "block_id": "b13_3",
+        "bbox": [
+          50.11199951171875,
+          141.32696533203125,
+          236.5552215576172,
+          155.67315673828125
+        ],
+        "score": 0.5129820676980588,
+        "source_type": "block",
+        "block_type": "table"
+      },
+      {
+        "page_id": 70,
+        "block_id": "b70_8",
+        "bbox": [
+          292.6310119628906,
+          733.3324584960938,
+          302.5935974121094,
+          743.2950439453125
+        ],
+        "score": 0.4820853779439967,
+        "source_type": "block",
+        "block_type": "body"
+      },
+      {
+        "page_id": 44,
+        "block_id": "b44_2",
+        "bbox": [
+          88.58642578125,
+          182.303955078125,
+          505.9066162109375,
+          284.0379943847656
+        ],
+        "score": 0.4556079289037557,
+        "source_type": "block",
+        "block_type": "figure_caption"
+      },
+      {
+        "page_id": 8,
+        "block_id": "b8_28",
+        "bbox": [
+          308.86199951171875,
+          316.46746826171875,
+          545.1168212890625,
+          713.4068603515625
+        ],
+        "score": 0.3865454599285628,
+        "source_type": "block",
+        "block_type": "figure_caption"
+      },
+      {
+        "page_id": 65,
+        "block_id": "b65_8",
+        "bbox": [
+          292.6310119628906,
+          733.3324584960938,
+          302.5935974121094,
+          743.2950439453125
+        ],
+        "score": 0.3738311145526516,
+        "source_type": "block",
+        "block_type": "body"
+      },
+      {
+        "page_id": 10,
+        "block_id": "b10_1",
+        "bbox": [
+          50.11194610595703,
+          75.0041732788086,
+          286.3656311035156,
+          713.1659545898438
+        ],
+        "score": 0.31967916414046127,
+        "source_type": "block",
+        "block_type": "table"
+      },
+      {
+        "page_id": 110,
+        "block_id": "b110_22",
+        "bbox": [
+          50.11199951171875,
+          433.52947998046875,
+          286.3650817871094,
+          467.4020690917969
+        ],
+        "score": 0.2441367135579755,
+        "source_type": "block",
+        "block_type": "table"
+      },
+      {
+        "page_id": 26,
+        "block_id": "b26_4",
+        "bbox": [
+          88.58642578125,
+          404.4565124511719,
+          488.9947509765625,
+          449.5521240234375
+        ],
+        "score": 0.21281298957857536,
+        "source_type": "block",
+        "block_type": "body"
+      },
+      {
+        "page_id": 59,
+        "block_id": "b59_2",
+        "bbox": [
+          88.58642578125,
+          119.85176849365234,
+          505.93206787109375,
+          199.22018432617188
+        ],
+        "score": 0.20540416252092336,
+        "source_type": "block",
+        "block_type": "table"
+      },
+      {
+        "page_id": 113,
+        "block_id": "b113_2",
+        "bbox": [
+          50.11199951171875,
+          93.33650207519531,
+          286.3651123046875,
+          258.7162780761719
+        ],
+        "score": 0.2053000771706289,
+        "source_type": "block",
+        "block_type": "table"
+      },
+      {
+        "page_id": 110,
+        "block_id": "b110_26",
+        "bbox": [
+          50.11199951171875,
+          614.8494873046875,
+          286.3650817871094,
+          636.7670288085938
+        ],
+        "score": 0.19806565703422252,
+        "source_type": "block",
+        "block_type": "table"
+      },
+      {
+        "page_id": 14,
+        "block_id": "b14_9",
+        "bbox": [
+          110.2030029296875,
+          529.3909301757812,
+          481.16485595703125,
+          560.275390625
+        ],
+        "score": 0.1979532575278015,
+        "source_type": "block",
+        "block_type": "table"
+      },
+      {
+        "page_id": 26,
+        "block_id": "b26_7",
+        "bbox": [
+          88.58642578125,
+          506.143798828125,
+          501.20855712890625,
+          562.641845703125
+        ],
+        "score": 0.18235828424451628,
+        "source_type": "block",
+        "block_type": "body"
+      }
+    ],
+    "mode": "baseline_aamr_no_verifier",
+    "retrieval_route": "table_or_stat",
+    "verifier_probs": {
+      "sufficient": 0.0,
+      "insufficient": 0.0,
+      "contradictory": 0.0
+    },
+    "calibrated_score": 1.0,
+    "abstain_decision": false,
+    "abstain_reason": "baseline_no_verifier",
+    "qa_response_type": "no_response",
+    "qa_raw_response": ""
+  },
+  {
+    "input": {
+      "doc_id": "2305.14160v4.pdf",
+      "doc_type": "Academic paper",
+      "question": "What is the most confusing category of Abbreviation?",
+      "answer": "Description",
+      "evidence_pages": "[8]",
+      "evidence_sources": "['Chart', 'Pure-text (Plain-text)']",
+      "answer_format": "Str",
+      "retrieval-query": "There is a category of Abbreviation that can be quite confusing for some reason.",
+      "retrieval-key": "most confusing category, Abbreviation",
+      "qwen_retrieval-key": "Abbreviation, most confusing category",
+      "qwen_retrieval-query": "The most confusing category of Abbreviation is somewhat unclear."
+    },
+    "final_answer": "The document does not contain sufficient evidence to answer the question.",
+    "relevant_pages": [
+      8,
+      16,
+      4,
+      12,
+      15,
+      6,
+      5,
+      3
+    ],
+    "document_summary": "",
+    "evidence_candidates": [
+      {
+        "page_id": 8,
+        "block_id": "page_8",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.8,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 16,
+        "block_id": "page_16",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.1836151611384823,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 4,
+        "block_id": "page_4",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.1459583139451931,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 12,
+        "block_id": "page_12",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.13505438414787366,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 15,
+        "block_id": "page_15",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.05325275232335547,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 6,
+        "block_id": "page_6",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.042542721291967324,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 5,
+        "block_id": "page_5",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.03999289191806116,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 3,
+        "block_id": "page_3",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.034858171465366544,
+        "source_type": "page",
+        "block_type": "body"
+      }
+    ],
+    "mode": "baseline_aamr_no_verifier",
+    "retrieval_route": "default_page",
+    "verifier_probs": {
+      "sufficient": 0.0,
+      "insufficient": 0.0,
+      "contradictory": 0.0
+    },
+    "calibrated_score": 1.0,
+    "abstain_decision": false,
+    "abstain_reason": "baseline_no_verifier",
+    "qa_response_type": "no_response",
+    "qa_raw_response": ""
+  },
+  {
+    "input": {
+      "doc_id": "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf",
+      "doc_type": "Guidebook",
+      "question": "How many geographic market names are listed under Los Angeles area?",
+      "answer": "13",
+      "evidence_pages": "[10]",
+      "evidence_sources": "['Pure-text (Plain-text)', 'Table']",
+      "answer_format": "Int",
+      "retrieval-query": "There are some geographic market names listed under Los Angeles area for some reason.",
+      "retrieval-key": "geographic market names, Los Angeles area",
+      "qwen_retrieval-key": "geographic market names, listed, Los Angeles area",
+      "qwen_retrieval-query": "According to the listing, there are some number of geographic market names under the Los Angeles area for some unspecified reason."
+    },
+    "final_answer": "The document does not contain sufficient evidence to answer the question.",
+    "relevant_pages": [
+      10,
+      9,
+      6,
+      3,
+      4,
+      13,
+      5,
+      18
+    ],
+    "document_summary": "",
+    "evidence_candidates": [
+      {
+        "page_id": 10,
+        "block_id": "page_10",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.8,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 9,
+        "block_id": "page_9",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.6156682989766319,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 6,
+        "block_id": "page_6",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.48812308345081235,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 3,
+        "block_id": "page_3",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.4798369114770097,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 4,
+        "block_id": "page_4",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.33509336598434636,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 13,
+        "block_id": "page_13",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.2986980843045348,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 5,
+        "block_id": "page_5",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.24938515571709732,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 18,
+        "block_id": "page_18",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.2269354560703119,
+        "source_type": "page",
+        "block_type": "body"
+      }
+    ],
+    "mode": "baseline_aamr_no_verifier",
+    "retrieval_route": "table_or_stat",
+    "verifier_probs": {
+      "sufficient": 0.0,
+      "insufficient": 0.0,
+      "contradictory": 0.0
+    },
+    "calibrated_score": 1.0,
+    "abstain_decision": false,
+    "abstain_reason": "baseline_no_verifier",
+    "qa_response_type": "no_response",
+    "qa_raw_response": ""
+  },
+  {
+    "input": {
+      "doc_id": "PP_2020.08.06_COVID-19-Restrictions_FINAL-1.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "How many charts depict partisan differences?",
+      "answer": "12",
+      "evidence_pages": "[6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 19, 20]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Int",
+      "retrieval-query": "There are a certain number of charts that depict partisan differences for some reason.",
+      "retrieval-key": "charts, depict, partisan differences",
+      "qwen_retrieval-key": "charts, depict, partisan differences",
+      "qwen_retrieval-query": "Some charts illustrate partisan differences in an unspecified manner."
+    },
+    "final_answer": "The document does not contain sufficient evidence to answer the question.",
+    "relevant_pages": [
+      15,
+      11,
+      16,
+      3,
+      9,
+      8,
+      7,
+      18
+    ],
+    "document_summary": "",
+    "evidence_candidates": [
+      {
+        "page_id": 15,
+        "block_id": "page_15",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.8,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 11,
+        "block_id": "page_11",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.5270646089290788,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 16,
+        "block_id": "page_16",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.49697354262543475,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 3,
+        "block_id": "page_3",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.4630051648852798,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 9,
+        "block_id": "page_9",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.44577118080533656,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 8,
+        "block_id": "page_8",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.37373509900943885,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 7,
+        "block_id": "page_7",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.35178513888355467,
+        "source_type": "page",
+        "block_type": "body"
+      },
+      {
+        "page_id": 18,
+        "block_id": "page_18",
+        "bbox": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "score": 0.34532303914839935,
+        "source_type": "page",
+        "block_type": "body"
+      }
+    ],
+    "mode": "baseline_aamr_no_verifier",
+    "retrieval_route": "table_or_stat",
+    "verifier_probs": {
+      "sufficient": 0.0,
+      "insufficient": 0.0,
+      "contradictory": 0.0
+    },
+    "calibrated_score": 1.0,
+    "abstain_decision": false,
+    "abstain_reason": "baseline_no_verifier",
+    "qa_response_type": "no_response",
+    "qa_raw_response": ""
+  }
+]

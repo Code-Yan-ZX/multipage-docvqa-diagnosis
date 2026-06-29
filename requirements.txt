@@ -1,0 +1,29 @@
+# SimpleDoc Feedback Loop — server-side requirements
+# Install: pip install -r requirements.txt
+
+# Core ML/LLM
+openai>=1.0.0
+httpx>=0.25.0
+
+# AG2 (AutoGen) for LLM client wrapper
+pyautogen>=0.7.0
+
+# Data processing
+numpy>=1.24.0
+pandas>=2.0.0
+joblib>=1.3.0
+
+# PDF / image handling
+pdf2image>=1.16.0
+Pillow>=10.0.0
+pymupdf>=1.23.0
+
+# Progress bars
+tqdm>=4.65.0
+
+# Retry decorator
+retry>=0.9.0
+
+# Additional utilities
+certifi>=2023.0.0
+requests>=2.31.0

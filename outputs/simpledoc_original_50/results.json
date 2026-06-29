@@ -1,0 +1,1205 @@
+[
+  {
+    "input": {
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "According to the report, how do 5% of the Latinos see economic upward mobility for their children?",
+      "answer": "Less well-off",
+      "evidence_pages": "[5]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Str",
+      "retrieval-query": "According to the report, 5% of the Latinos view economic upward mobility for their children in a certain way.",
+      "retrieval-key": "5% of the Latinos, economic upward mobility, for their children",
+      "qwen_retrieval-key": "5%, Latinos, economic upward mobility, children",
+      "qwen_retrieval-query": "According to the report, 5% of the Latinos perceive economic upward mobility for their children in a certain way."
+    },
+    "final_answer": "According to the report, 5% of Latinos see downward economic mobility for their children, meaning they expect their children to be less well off financially than they themselves are now. This is explicitly stated in the pie chart on Page 5 and confirmed in the bar chart on Page 17, which break down the survey results from the 2015 National Survey of Latinos.",
+    "relevant_pages": [
+      5,
+      17
+    ],
+    "document_summary": "The user query asks how 5% of Latinos perceive economic upward mobility for their children. The document, a Pew Research Center report, includes detailed demographic breakdowns of Latino expectations for their children’s financial futures. Page 5 and Page 17 specifically mention that 5% of Latinos expect their children to be less well off financially than they are, with Page 5 including a pie chart showing this segment. Page 17 further contextualizes this by comparing optimism across age, education, and generation groups. The report’s methodology (Pages 19–21) and terminology (Page 2) provide essential context for interpreting the data. A strategic approach involves examining these pages for exact phrasing and demographic context, as the 5% figure is likely part of a broader survey distribution. The key is to verify whether this 5% represents a specific subgroup or is part of a larger trend."
+  },
+  {
+    "input": {
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "According to the report, which one is greater in population in the survey? Foreign born Latinos, or the Latinos interviewed by cellphone?",
+      "answer": "Latinos interviewed by cellphone",
+      "evidence_pages": "[19, 20]",
+      "evidence_sources": "['Table']",
+      "answer_format": "Str",
+      "retrieval-query": "According to the report, there is some indication about the population size of either foreign born Latinos or Latinos interviewed by cellphone in the survey.",
+      "retrieval-key": "population, survey, Foreign born Latinos, Latinos interviewed by cellphone",
+      "qwen_retrieval-key": "Foreign born Latinos, Latinos interviewed by cellphone",
+      "qwen_retrieval-query": "According to the report, one group in the survey, either foreign-born Latinos or those interviewed by cellphone, seems to be greater in population for some unspecified reason."
+    },
+    "final_answer": "According to the report, the number of Latinos interviewed by cellphone (1,051) is greater than the number of foreign-born Latinos (795) in the survey.\n\nThis conclusion is drawn from the data presented on page 18 of the document, which states that the total sample consisted of 1,500 Latinos, broken down into 795 foreign-born and 705 U.S.-born. The same page also states that the survey yielded 1,051 interviews via cellphone. Comparing these two figures, 1,051 is greater than 795.",
+    "relevant_pages": [
+      19,
+      20
+    ],
+    "document_summary": "The user query asks for a comparison of population size between foreign-born Latinos and Latinos interviewed by cellphone in the survey. The document’s methodology sections (Pages 19 and 20) contain detailed breakdowns of survey design, sample sizes, and stratification, including distinctions between U.S.-born and foreign-born respondents, as well as landline and cellphone interview methods. Page 19 provides sample sizes for total Latinos (1,500), U.S.-born (705), and foreign-born (795), while Page 20 breaks down cellphone interviews by strata but does not directly report the total number of cellphone respondents. To answer the query, one must compare the foreign-born sample size (795) with the cellphone sample size (which is not explicitly stated but is a subset of the total 1,500). The strategic approach is to examine the methodology pages for explicit or inferable cellphone sample counts and compare them with the foreign-born count. Page 19 is most directly relevant, while Page 20 may provide context on how cellphone samples were drawn and stratified, but it does not provide a total cellphone count. The final comparison will require extracting precise numbers from these pages."
+  },
+  {
+    "input": {
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "From this report, which subgroup among Hispanics has gained most confidence from 2008 to 2015? ",
+      "answer": "Some college or more",
+      "evidence_pages": "[14]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Str",
+      "retrieval-query": "From this report, a specific subgroup among Hispanics has gained some kind of confidence over a certain period.",
+      "retrieval-key": "subgroup among Hispanics, gained most confidence, 2008 to 2015",
+      "qwen_retrieval-key": "Hispanics, subgroup, gained, confidence, 2008, 2015",
+      "qwen_retrieval-query": "From this report, some subgroup among Hispanics has gained more confidence from 2008 to 2015 for unspecified reasons."
+    },
+    "final_answer": "The subgroup among Hispanics that gained the most confidence from 2008 to 2015 was the 18-29 age group. According to the bar chart on page 9, this group experienced a 27 percentage point increase in personal finance ratings, rising from 21% in 2008 to 48% in 2015. This is the largest gain among all subgroups analyzed in the report.",
+    "relevant_pages": [
+      10,
+      14,
+      15,
+      4,
+      9,
+      13,
+      16
+    ],
+    "document_summary": "The report examines changes in financial confidence among Hispanic subgroups from 2008 to 2015, highlighting that younger adults (ages 18–29) saw the largest gains in optimism, rising from 21% to 48% who rated their finances as “excellent” or “good.” Other high-growth groups include those with some college or more education (+12 to +17 points), U.S.-born Hispanics (+17 points), and foreign-born Hispanics (+18 points). The document also notes that while overall Latino optimism increased significantly, older adults (65+) showed more modest gains. To answer the query, pages detailing subgroup comparisons by age, education, nativity, and generation must be analyzed, especially those with tables or charts quantifying changes over time. Key pages include those with demographic breakdowns of financial ratings, such as page 10, 14, and 15, which explicitly compare 2008 and 2015 data across subgroups."
+  },
+  {
+    "input": {
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "Among all 12 references in this report, how many are from its own research center?",
+      "answer": "8",
+      "evidence_pages": "[2, 22, 23]",
+      "evidence_sources": "['Pure-text (Plain-text)']",
+      "answer_format": "Int",
+      "retrieval-query": "Among all 12 references in this report, a certain number are from its own research center for some unspecified reason.",
+      "retrieval-key": "all 12 references, from its own research center",
+      "qwen_retrieval-key": "12 references, its own research center",
+      "qwen_retrieval-query": "According to the report, an unspecified number of references are from its own research center."
+    },
+    "final_answer": [
+      "Please retrieve the complete \"Appendix A: References\" section, specifically page 22, which contains the full list of 12 references cited in the report, to determine how many are from the Pew Research Center itself.",
+      "The current page (21) contains part of the references section but is not the complete list (the summary indicates it's on page 22). The page number in the image (21) contradicts the summary (page 22), suggesting the full list is not yet available. The references shown on page 21 already include several from Pew Research Center, but without the complete list, we cannot answer the question. The updated query requests the specific page (22) containing the full 12 references to make an accurate count."
+    ],
+    "relevant_pages": [
+      22,
+      23
+    ],
+    "document_summary": "The user query asks how many of the 12 references cited in the report are from the Pew Research Center itself. The document contains a dedicated \"References\" section (Appendix A) on page 22, which lists eight scholarly sources, and another bibliography on page 23 with four additional references. Since the query specifies “12 references,” it is likely referring to the combined list across both appendices. The summaries of pages 22 and 23 indicate that these sections contain citations from various institutions, including Pew Research Center, but do not specify how many are from the center. To answer the query accurately, the full text of pages 22 and 23 must be reviewed to count and verify each cited source’s origin. The strategic approach is to examine these two pages closely, as they contain the only references section in the document, and to cross-check each entry for affiliation with Pew Research Center. The page summaries do not provide sufficient detail to determine the exact count, so both reference pages must be analyzed in depth."
+  },
+  {
+    "input": {
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "Among all charts in this report, how many compare between the general public with the Latinos/Hispanics? A few small charts sharing the same chart title is considered one chart. ",
+      "answer": "6",
+      "evidence_pages": "[4, 7, 9, 10, 13, 14]",
+      "evidence_sources": "['Chart', 'Generalized-text (Layout)']",
+      "answer_format": "Int",
+      "retrieval-query": "The report contains a certain number of charts that may involve a comparison between the general public and the Latinos/Hispanics.",
+      "retrieval-key": "charts, report, compare, general public, Latinos/Hispanics, chart title",
+      "qwen_retrieval-key": "charts, general public, Latinos/Hispanics, compare, report",
+      "qwen_retrieval-query": "According to the report, a few charts compare the general public with Latinos/Hispanics for some unspecified reason."
+    },
+    "final_answer": [
+      "Among all charts in this report, how many compare between the general public with the Latinos/Hispanics? A few small charts sharing the same chart title is considered one chart. Please specifically retrieve pages 9 and 14 to check for any comparative charts that were not found in the previously retrieved pages.",
+      "The current retrieved pages (4, 8, 12, 13, 15) contain four charts that compare Latinos/Hispanics with the general public. However, the document summary indicates that pages 9 and 14 are also likely to contain comparative charts. Since these pages are not currently available, I need to request them to ensure a complete count. The updated query specifically requests pages 9 and 14 to check for any additional comparative charts."
+    ],
+    "relevant_pages": [
+      4,
+      9,
+      13,
+      14
+    ],
+    "document_summary": "The report systematically compares Latino/Hispanic financial perceptions and economic indicators with those of the general U.S. public across multiple visualizations, including line charts and bar graphs that track trends in financial confidence, expectations, and economic mobility. Key comparisons are made in Figures 2 (Page 4), Figure 1 (Page 9), and Figure 2 (Page 13), which visually contrast Hispanic and general public sentiment over time. Additional charts on Page 14 and 16 further break down these comparisons by demographic subgroups and current financial conditions. The methodology and data sources are detailed on Pages 19–21, ensuring the reliability of the comparisons. To answer the query, we must count unique charts explicitly comparing Latinos/Hispanics with the general public, treating variations under the same title as one chart. The most relevant pages are those containing these comparative figures, with Page 4 being the most comprehensive due to its dual-line charts, followed by Pages 9, 13, and 14."
+  },
+  {
+    "input": {
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "According to this report, among the Hispanics shaped by four current personal financial situation, which situation involves the highest percentage that expects their future financial situation to get a lot worse?",
+      "answer": "Poor Financial Condition",
+      "evidence_pages": "[16]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Str",
+      "retrieval-query": "According to this report, the future financial situation for some Hispanics shaped by four current personal financial situations might be expected to change for certain reasons.",
+      "retrieval-key": "Hispanics, four current personal financial situation, highest percentage, expects future financial situation, get a lot worse",
+      "qwen_retrieval-key": "Hispanics, personal financial situation, future financial situation, gets a lot worse",
+      "qwen_retrieval-query": "According to the report, among the Hispanics influenced by four current personal financial situations, one particular situation is expected to lead to a significant worsening of the future financial condition for a larger percentage of people."
+    },
+    "final_answer": "According to the chart on Page 15 (which contains the relevant data for the question), the current personal financial situation that involves the highest percentage of Hispanics expecting their future financial situation to get a lot worse is \"Poor financial condition,\" with 8% of respondents in this category holding that expectation. This is higher than the 5% for \"Excellent,\" 1% for \"Good,\" and 3% for \"Only fair\" financial conditions.",
+    "relevant_pages": [
+      16
+    ],
+    "document_summary": "The user query seeks to identify which current personal financial situation among Hispanics correlates with the highest percentage expecting their future financial situation to get “a lot worse.” The document contains several pages analyzing financial perceptions and expectations among Latinos, with particular focus on how current financial self-assessments (e.g., “excellent,” “good,” “only fair,” “poor”) predict future outlooks. Page 16 presents a stacked bar chart specifically titled “Future financial expectations among Hispanics shaped by current personal financial situation,” which directly addresses the query by breaking down expectations by current financial condition. Other pages (e.g., 9, 10, 13, 14) provide context on overall trends and subgroup comparisons but do not isolate the “a lot worse” category. The strategic approach is to first analyze Page 16, as it contains the most direct visual data relevant to the query, then cross-reference with contextual pages to validate or supplement findings. The summaries suggest that the “poor” category is likely to show the lowest optimism and highest pessimism, but the exact percentages must be confirmed from the chart on Page 16."
+  },
+  {
+    "input": {
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "According to this report, from 2014 to 2015, one group has the most significant drop of percentage of households claiming their income was falling behind cost of living.\nWhich group is this, and what is the percentage droped?",
+      "answer": "['White', '10%']",
+      "evidence_pages": "[11]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "List",
+      "retrieval-query": "According to this report, from 2014 to 2015, one group experienced the most significant change in the percentage of households claiming their income was falling behind the cost of living for some unspecified reason.",
+      "retrieval-key": "2014 to 2015, significant drop, households, falling behind cost of living, group, percentage dropped",
+      "qwen_retrieval-key": "one group, most significant drop, percentage drop, households, income, falling behind cost of living",
+      "qwen_retrieval-query": "According to the report, from 2014 to 2015, one group experienced a notable decrease in the percentage of households reporting that their income was lagging behind the cost of living."
+    },
+    "final_answer": "The group with the most significant drop in the percentage of households claiming their income was falling behind the cost of living between 2014 and 2015 is White adults, with a drop of 10 percentage points (from 59% in 2014 to 49% in 2015). This is determined by analyzing the bar chart on page 10, which shows the percentages for each group in both years, and corroborated by the text on pages 10 and 11, which notes that Hispanic views were unchanged while whites reported some improvement.",
+    "relevant_pages": [
+      11,
+      12
+    ],
+    "document_summary": "The user query seeks to identify which group experienced the most significant drop in the percentage of households claiming their income was falling behind the cost of living between 2014 and 2015. The report, focused on Latino financial perceptions, contains relevant data comparing Hispanic, White, and Black adults on this metric. Pages 11 and 12 specifically discuss this topic, presenting bar charts and text that indicate Hispanic adults remained unchanged at 53% reporting falling behind, while White and Black adults showed slight declines. The query requires comparing percentage changes across groups, which suggests the data must be extracted from tables or figures comparing 2014 and 2015 responses. The most relevant pages are those that present this direct comparison, particularly Page 11, which includes a detailed bar chart with 2014 and 2015 data for all three groups. The strategic approach is to examine these pages for exact percentage values and compute the drop for each group, then identify the largest decline."
+  },
+  {
+    "input": {
+      "doc_id": "Independents-Report.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "What's the percentage of people who are democrats and voted in the last election compared to the entire population in 2018?",
+      "answer": "18.29%",
+      "evidence_pages": "[3, 5]",
+      "evidence_sources": "['Pure-text (Plain-text)']",
+      "answer_format": "Float",
+      "retrieval-query": "The percentage of people who are democrats and voted in the last election compared to the entire population in 2018 is something that's noted for some reasons.",
+      "retrieval-key": "percentage, democrats, voted, last election, entire population, 2018",
+      "qwen_retrieval-key": "percentage, people, democrats, voted, last election, 2018, entire population",
+      "qwen_retrieval-query": "According to the data from 2018, a certain percentage of people who identify as democrats and participated in the last election compared to the total population for some unspecified reason."
+    },
+    "final_answer": [
+      "What was the overall voter turnout rate for the U.S. adult population in the 2018 midterm elections, according to the Pew Research Center report, and how does it compare to the 59% turnout rate for Democrats?",
+      "The retrieved pages provide the Democratic voter turnout rate (59%) but lack the overall U.S. population turnout rate for 2018, which is essential for answering the question. The document summary suggests this information might be available elsewhere, so I am updating the query to specifically ask for the total population turnout rate to enable the calculation."
+    ],
+    "relevant_pages": [
+      4,
+      5
+    ],
+    "document_summary": "The document, a Pew Research Center report on political independents, contains detailed breakdowns of voter registration and turnout by political affiliation, including Democrats, in 2018. Page 4 and Page 5 specifically compare voting rates among Democrats and other groups, with Page 4 noting that 59% of Democrats reported voting in 2018. Page 5 also provides context on voter turnout relative to other groups, including independents, which may help contextualize the Democratic turnout percentage relative to the total population. The document lacks a direct national turnout percentage for all U.S. adults in 2018, so the answer will require cross-referencing the Democratic voting rate with aggregate turnout data from other sources or pages. Strategic focus should be on pages 4 and 5 for Democratic voting data, and potentially page 18 or 19 for broader voter trends, though no explicit total population turnout figure is available in the summaries."
+  },
+  {
+    "input": {
+      "doc_id": "Independents-Report.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "What's the percentage of people who are democrats and voted in the last election compared to the entire population in 2024?",
+      "answer": "Not answerable",
+      "evidence_pages": "[]",
+      "evidence_sources": "[]",
+      "answer_format": "None",
+      "retrieval-query": "There is a certain percentage of people who are democrats and voted in the last election compared to the entire population in 2024 for some unspecified reason.",
+      "retrieval-key": "percentage, people, democrats, voted, last election, compared, entire population, 2024",
+      "qwen_retrieval-key": "percentage, people, democrats, voted, last election, 2024, entire population",
+      "qwen_retrieval-query": "According to the data, a certain percentage of people who identified as democrats and participated in the last election in 2024 compared to the total population for some reason."
+    },
+    "final_answer": "The document does not contain the information needed to answer this question.",
+    "relevant_pages": [
+      4,
+      5,
+      22
+    ],
+    "document_summary": "The document, a 2019 Pew Research Center report on political independents, provides detailed data on voter registration and turnout by political affiliation, including Democrats, but does not contain any information specific to the 2024 election. The report includes 2018 election data, which may serve as a proxy for recent trends, but not direct 2024 figures. Key pages (e.g., 4, 5) discuss voting rates among Democrats and other groups, but all data is pre-2024. The document lacks 2024-specific data, so any answer must be inferred or extrapolated from prior years, with significant caveats. To solve the query, one would need to analyze turnout data from 2018 and assess whether trends suggest a similar pattern in 2024, though this would be speculative without updated data."
+  },
+  {
+    "input": {
+      "doc_id": "Independents-Report.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "From this report, among Clinton, G.W.Bush, and Obama, whose support rate by the democrats increased by 5% in his last year of presidency compared to first year?",
+      "answer": "Not answerable",
+      "evidence_pages": "[]",
+      "evidence_sources": "[]",
+      "answer_format": "None",
+      "retrieval-query": "According to the report, there was an increase in support rate by the democrats for one of these presidents during a certain time period for some reason.",
+      "retrieval-key": "Clinton, G.W. Bush, Obama, support rate, Democrats, increased by 5%, last year of presidency, first year.",
+      "qwen_retrieval-key": "Clinton, Democrats, support rate, last year, first year, increase, 5%",
+      "qwen_retrieval-query": "From the report, among Clinton, G.W.Bush, and Obama, the support rate by Democrats for one of them increased by approximately 5% in their last year of presidency compared to their first year, but it's unclear which one."
+    },
+    "final_answer": "The document does not contain the information needed to answer this question.",
+    "relevant_pages": [
+      6,
+      7
+    ],
+    "document_summary": "The document, a Pew Research Center report on political independents, includes comparative data on presidential approval ratings across party lines, particularly for Trump, Clinton, G.W. Bush, and Obama. While the query focuses on Democratic support increases for Clinton, Bush, and Obama, the report contains relevant data on approval trends for these presidents, especially in pages 6 and 7, which detail Trump’s approval by party affiliation and contrast it with historical presidents. However, the report does not explicitly provide year-over-year Democratic support changes for Clinton, Bush, or Obama in their final years of office. To solve this, we must examine approval trends for each president across their terms, specifically comparing first and last year data for Democrats, which may require cross-referencing tables or figures on pages 6, 7, and potentially others with approval data. The most promising pages are those containing approval charts or tables that break down ratings by party affiliation over time."
+  },
+  {
+    "input": {
+      "doc_id": "Independents-Report.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "According to this report, which group is greater in population in 2018? Republican who are hispanic, or no leans who are male?",
+      "answer": "no leans who are male",
+      "evidence_pages": "[3, 22]",
+      "evidence_sources": "['Pure-text (Plain-text)', 'Table']",
+      "answer_format": "Str",
+      "retrieval-query": "According to this report, in 2018, some group seemed to be greater in population for some specific reasons.",
+      "retrieval-key": "greater in population, 2018, Republican, Hispanic, no leans, male",
+      "qwen_retrieval-key": "Republican, Hispanic, no leans, male, population, 2018",
+      "qwen_retrieval-query": "According to the report, in 2018, one group was larger than the other between Republican Hispanics and non-Lean Males."
+    },
+    "final_answer": "The document does not contain the information needed to answer this question. While Page 22 provides the percentage of males within the \"No Lean\" group (55%) and the percentage of Hispanics within the \"Republican\" group (7%), it does not provide the total population sizes for these groups. Without knowing the absolute numbers for each group, it is impossible to calculate or compare the actual population sizes of the two specified subgroups.",
+    "relevant_pages": [
+      22
+    ],
+    "document_summary": "The user query seeks to compare the population sizes of two specific subgroups in 2018: Hispanic Republicans versus male non-leaning independents. The document contains demographic breakdowns across political affiliations, particularly on pages 5 and 22, which include gender and racial/ethnic data. Page 22 provides a detailed table with percentages by gender and race/ethnicity for all political groups, making it the most direct source for answering the query. Page 5 also discusses demographic differences, including gender composition, but lacks racial/ethnic breakdowns. Since the query requires precise population comparisons based on both political leaning and demographic attributes, page 22 is critical. A strategic approach involves extracting the percentages for Hispanic Republicans and male non-leans from page 22’s table and comparing them directly. Additional context from page 15 (on non-leaning independents’ views) and page 19 (on party favorability) may help contextualize the groups but are not necessary for the quantitative comparison. The summaries do not provide exact population numbers, so the answer will require proportional estimates based on the percentages given."
+  },
+  {
+    "input": {
+      "doc_id": "Independents-Report.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "According to this report, how many charts provide no opinions only from the \"no lean\" group?",
+      "answer": "3",
+      "evidence_pages": "[8, 12]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Int",
+      "retrieval-query": "According to this report, there are a certain number of charts that provide no opinions only from a particular group.",
+      "retrieval-key": "charts, no opinions, \"no lean\" group",
+      "qwen_retrieval-key": "charts, \"no lean\" group, opinions",
+      "qwen_retrieval-query": "According to the report, a certain number of charts offer perspectives solely from the \"no lean\" group for unspecified reasons."
+    },
+    "final_answer": "The document does not contain the information needed to answer this question. While several charts and tables include data for the \"no lean\" group, none of them are exclusively focused on that group; they all include data for other categories as well. The provided pages do not contain any chart that presents data solely from the \"no lean\" group.",
+    "relevant_pages": [
+      3,
+      4,
+      6,
+      8,
+      10,
+      11,
+      12,
+      14,
+      16
+    ],
+    "document_summary": "The user query asks how many charts specifically present data from the “no lean” group, which refers to political independents with no partisan affiliation. The report consistently categorizes political independents into “Lean Dem,” “Lean Rep,” and “No Lean” groups, and several pages contain charts or tables that explicitly break down data by these categories. Pages 3, 4, 6, 8, 10, 11, 12, 14, and 16 all mention or visualize data for the “No Lean” group, including figures on voting behavior, approval ratings, policy opinions, and ideology. The most relevant pages are those that include visualizations (charts or tables) explicitly segmented by “No Lean,” such as Page 4 (voting rates), Page 6 (Trump approval), Page 8 (policy views), and Page 10 (government size). Since the query is about counting such charts, the selected pages should include those with figures or tables that isolate or compare “No Lean” data. A strategic approach is to examine pages with visual elements that include “No Lean” as a distinct category, and to cross-reference whether those charts contain only “no lean” opinions or also include other groups. The summaries suggest that multiple charts do include “No Lean” data, but none are explicitly stated to contain “no opinions only from the ‘no lean’ group,” which may require deeper analysis to confirm."
+  },
+  {
+    "input": {
+      "doc_id": "Independents-Report.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "How many charts and tables in this report are sourced from Annual totals of Pew Research Center survey data?",
+      "answer": "7",
+      "evidence_pages": "[3, 6, 16, 18, 19, 20, 22]",
+      "evidence_sources": "['Chart', 'Generalized-text (Layout)']",
+      "answer_format": "Int",
+      "retrieval-query": "There are some charts and tables in this report sourced from Annual totals of Pew Research Center survey data for unspecified reasons.",
+      "retrieval-key": "charts and tables, Annual totals, Pew Research Center survey data",
+      "qwen_retrieval-key": "charts, tables, Pew Research Center survey data, Annual totals",
+      "qwen_retrieval-query": "According to the report, a certain number of charts and tables are sourced from Annual totals of Pew Research Center survey data for some unspecified reason."
+    },
+    "final_answer": "There are 3 charts and tables in this report that are sourced from Annual totals of Pew Research Center survey data. This is determined by examining the source attributions on the retrieved pages: Page 3 (stacked area chart), Page 6 (line chart), and Page 16 (line chart) all explicitly cite \"Annual totals of Pew Research Center survey data (U.S. adults)\" as their source. Other pages in the retrieved set either cite different sources or do not specify \"annual totals.\"",
+    "relevant_pages": [
+      3,
+      4,
+      6,
+      8,
+      10,
+      11,
+      12,
+      14,
+      16,
+      19
+    ],
+    "document_summary": "The user query asks for the count of charts and tables in the report sourced from “Annual totals of Pew Research Center survey data.” The document, a Pew Research Center report on political independents, contains multiple figures and tables, many of which explicitly cite “annual Pew Research Center survey data” as their source. Key pages like 3, 4, 6, 8, 10, 11, 12, 14, 16, and 19 include such citations in their figure or table summaries. Since the query is about counting, a comprehensive review of all pages with figures or tables is necessary to verify source attribution. The strategic approach is to examine every page containing charts or tables, cross-referencing their source notes for the exact phrase “Annual totals of Pew Research Center survey data.” Pages with ambiguous or incomplete summaries (e.g., page 16’s figure summary) should be included to avoid omission. The final count will require precise extraction from each table/figure’s source note."
+  },
+  {
+    "input": {
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "Where was Gestalt psychology concieved?",
+      "answer": "Berlin School of Experimental Psychology",
+      "evidence_pages": "[2]",
+      "evidence_sources": "['Pure-text (Plain-text)']",
+      "answer_format": "Str",
+      "retrieval-query": "Gestalt psychology was conceived in some location at some point in time.",
+      "retrieval-key": "Gestalt psychology, conceived",
+      "qwen_retrieval-key": "Gestalt psychology, conceived, location",
+      "qwen_retrieval-query": "Gestalt psychology was conceived in some place or another."
+    },
+    "final_answer": "Gestalt psychology was conceived in the Berlin School of Experimental Psychology, located in Berlin, Germany. This is explicitly stated in the text on Page 2 of the document.",
+    "relevant_pages": [
+      2
+    ],
+    "document_summary": "The document primarily covers Gestalt principles of visual perception, their applications in design, and related psychological concepts, with some pages offering historical context. Page 2 explicitly mentions that Gestalt psychology originated at the Berlin School of Experimental Psychology, directly addressing the query about its conception. Other pages (e.g., 1, 3, 8, 11) reinforce Gestalt principles but do not mention origin details. The strategic approach is to prioritize Page 2 as the most authoritative source for the origin of Gestalt psychology, while also considering other pages for contextual support or related terminology. The key information needed is likely found in the definition or historical introduction on Page 2, which references its Berlin roots."
+  },
+  {
+    "input": {
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "According to the chart on page 14 how much time was spent with family and friends in 2010?",
+      "answer": "21%",
+      "evidence_pages": "[14]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Float",
+      "retrieval-query": "According to the chart on page 14, some amount of time was spent with family and friends in 2010 for unspecified reasons.",
+      "retrieval-key": "chart, page 14, time spent, family and friends, 2010",
+      "qwen_retrieval-key": "2010, time spent, family and friends",
+      "qwen_retrieval-query": "According to the chart on page 14, some amount of time was spent with family and friends in 2010 for some reason."
+    },
+    "final_answer": "According to the chart on page 14, 21% of weekend time was spent with family and friends in 2010. This is explicitly shown in the 2010 pie chart, where the segment labeled \"With family and friends\" has the value \"21%\".",
+    "relevant_pages": [
+      14
+    ],
+    "document_summary": "The user query specifically asks for data from a chart on page 14 regarding time spent with family and friends in 2010. The summary of page 14 directly mentions a comparison of weekend time allocation between 2005 and 2010 using clock-themed pie charts, explicitly listing “With family and friends” as an activity category with a percentage for 2010. No other page contains comparable data on weekend time allocation or specific year-based activity distribution. Therefore, page 14 is the only page likely to contain the exact answer. The query is highly specific and time-bound, so no other pages are relevant. The detailed examination of page 14 will confirm the precise percentage value for 2010."
+  },
+  {
+    "input": {
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "What range does red color represents in approximate distance from the Mississippi River in the chart that tracks the West NIle Virus in Europe?",
+      "answer": "0-375 miles",
+      "evidence_pages": "[10]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Str",
+      "retrieval-query": "The chart that tracks the West Nile Virus in Europe uses red color to represent a certain range of approximate distance from the Mississippi River for some unspecified purpose.",
+      "retrieval-key": "red color, approximate distance, Mississippi River, chart, West Nile Virus, Europe",
+      "qwen_retrieval-key": "red color, approximate distance, Mississippi River, West Nile Virus, Europe",
+      "qwen_retrieval-query": "In the chart tracking the West Nile Virus in Europe, red color indicates an approximate distance from the Mississippi River for some range."
+    },
+    "final_answer": "The document does not contain the information needed to answer this question.",
+    "relevant_pages": [
+      10
+    ],
+    "document_summary": "The user query asks for the approximate distance range from the Mississippi River that the color red represents in a West Nile Virus chart. Page 10 is the only page in the document that mentions a 3D map tracking West Nile Virus cases with color-coded prisms and a color gradient tied to distance from the Mississippi River. The summary for Page 10 explicitly states that red represents areas 0–375 miles away from the river. While the query mentions “Europe,” the summary does not specify geographic scope beyond “the United States,” making this a potential mismatch. However, since the document does not contain any other pages related to West Nile Virus or color-coded distance mapping, Page 10 is the only candidate. The detailed examination should verify whether the chart includes European data or if the query’s mention of Europe is erroneous or misapplied. Without additional context, we proceed with Page 10 as the only relevant page, prioritizing its explicit match to the color-distance mapping described in the query."
+  },
+  {
+    "input": {
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "How does this document define the law of good gestalt?",
+      "answer": "Elements of objects tend to be perceptually grouped together if they form a pattern that is regular, simple, and orderly.",
+      "evidence_pages": "[11]",
+      "evidence_sources": "['Pure-text (Plain-text)']",
+      "answer_format": "Str",
+      "retrieval-query": "This document defines the law of good gestalt in some particular manner.",
+      "retrieval-key": "define, law of good gestalt, document",
+      "qwen_retrieval-key": "law of good gestalt, define, document",
+      "qwen_retrieval-query": "According to the document, the law of good gestalt is defined in a manner that relates to how elements are organized in a way that is perceived as simple, orderly, and harmonious for some purpose."
+    },
+    "final_answer": "The document defines the Law of good Gestalt as the principle that elements of objects tend to be perceptually grouped together if they form a pattern that is regular, simple, and orderly. This law implies that individuals perceive the world by eliminating complexity and unfamiliarity to observe reality in its simplest form, which helps the mind create meaning. The law emphasizes conciseness and prioritizes global regularity over spatial relations, forming the basis of Gestalt theory. This is illustrated visually with examples such as fragmented shapes perceived as complete forms (e.g., partial circles forming a triangle, or fragmented shapes forming a starburst).",
+    "relevant_pages": [
+      11
+    ],
+    "document_summary": "The document primarily covers Gestalt principles of visual perception, with several pages explicitly defining or illustrating core concepts. Page 11 directly addresses the “Law of good Gestalt,” explaining that humans perceive objects as forming simple, regular, and orderly patterns, filling in gaps to reduce complexity and achieve coherence. This page includes visual examples that reinforce the concept. Other pages (e.g., 1, 8) reference related Gestalt principles like closure and continuity, which may provide context. The strategic approach is to first examine Page 11 for the explicit definition, then cross-reference with adjacent pages for supporting visuals or broader context. The document does not appear to offer alternative definitions or conflicting interpretations, making Page 11 the most authoritative source. Further analysis should focus on the visual examples and textual explanations on Page 11 to fully capture the definition and its implications."
+  },
+  {
+    "input": {
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "Which category has the most increase from 2005 to 2010 for time spent on weedends?",
+      "answer": "Eating out",
+      "evidence_pages": "[14]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Str",
+      "retrieval-query": "From 2005 to 2010, there was a notable increase in time spent during weekends in a particular category, for some unspecified reason.",
+      "retrieval-key": "category, most increase, 2005 to 2010, time spent, weekends",
+      "qwen_retrieval-key": "most increase, 2005 to 2010, time spent, weekends",
+      "qwen_retrieval-query": "For some category, there was a notable increase in time spent on weekends between 2005 and 2010."
+    },
+    "final_answer": "The category with the most increase from 2005 to 2010 for time spent on weekends is \"Eating out,\" which increased from 10% to 17%, representing a 7 percentage point increase. This was calculated by comparing the 2010 values shown in the pie chart to the 2005 values for each activity. Other categories showed smaller increases or decreases, making \"Eating out\" the clear winner.",
+    "relevant_pages": [
+      14
+    ],
+    "document_summary": "The document contains a relevant visualization on page 14, which compares weekend time allocation in 2005 and 2010 using pie charts, making it the only page with direct data on weekend activity trends over time. The query asks for the category with the most increase, and this page includes specific percentage changes across activities, such as “eating out” rising from 10% to 17% and “net surfing” increasing from 3% to 6%. Other pages discuss unrelated topics like Gestalt principles, space history, or healthcare spending, which do not contain weekend time data. The strategy is to analyze page 14 in depth to extract exact percentage increases for each category and identify the maximum. No other pages contain comparable data, so page 14 is the sole candidate for solving the query."
+  },
+  {
+    "input": {
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "Which continent has the most number of registered participant for advanced science course in CTBTO?",
+      "answer": "Europe",
+      "evidence_pages": "[13]",
+      "evidence_sources": "['Figure']",
+      "answer_format": "Str",
+      "retrieval-query": "It seems that one particular continent has a significant number of registered participants for the advanced science course in CTBTO for some reason.",
+      "retrieval-key": "Continent, most number of registered participants, advanced science course, CTBTO",
+      "qwen_retrieval-key": "most number of registered participants, advanced science course, CTBTO, continent",
+      "qwen_retrieval-query": "According to the CTBTO, some continent has the highest number of registered participants for advanced science courses for an unspecified reason."
+    },
+    "final_answer": "Europe has the most number of registered participants for the Advanced Science Course in CTBTO, with 130 participants, as shown on the world map in the infographic on page 13. This is confirmed by both the visual data and the document summary, which states Europe has the highest count.",
+    "relevant_pages": [
+      13
+    ],
+    "document_summary": "The document contains a page (Page 13) that directly addresses the query by presenting data on registered participants in the CTBTO Advanced Science Course, including a world map and a table detailing participant distribution by institutional affiliation. While the map visually indicates participant numbers by region, the table and summary text explicitly quantify participants per continent or region. The query asks for the continent with the most participants, which can be deduced from the regional breakdown on the map and the table. The data clearly shows Europe as the top region with 130 participants, followed by Asia (80) and Africa (77), suggesting Europe is the continent with the highest number of registered participants. Further analysis of Page 13’s table and map is required to confirm exact continental assignments and totals."
+  },
+  {
+    "input": {
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "Which shapes does the slide use to illustrate the closure aspect of Gestalt Principle of Visual Perception?",
+      "answer": "['Circle', 'Rectangle']",
+      "evidence_pages": "[8]",
+      "evidence_sources": "['Figure']",
+      "answer_format": "List",
+      "retrieval-query": "The slide uses certain shapes to illustrate some aspect of the Gestalt Principle of Visual Perception for certain reasons.",
+      "retrieval-key": "shapes, slide, illustrate, closure aspect, Gestalt Principle, Visual Perception",
+      "qwen_retrieval-key": "shapes, slide, closure aspect, Gestalt Principle of Visual Perception",
+      "qwen_retrieval-query": "The slide uses certain shapes to illustrate the closure aspect of the Gestalt Principle of Visual Perception in an unspecified manner."
+    },
+    "final_answer": "The slide uses an incomplete circle and an incomplete square to illustrate the closure aspect of the Gestalt Principle of Visual Perception. This is explicitly shown on Page 8, which features a visual example under the \"Closure\" heading. The document summary also confirms that Page 8 contains clear visual examples of closure using incomplete shapes.",
+    "relevant_pages": [
+      8
+    ],
+    "document_summary": "The user query specifically asks about the shapes used to illustrate the “closure” aspect of the Gestalt Principle of Visual Perception. The document contains multiple pages discussing Gestalt principles, with Page 8 explicitly covering “Closure” and describing how humans mentally complete incomplete shapes. Page 8’s summary mentions “a diagram showing a dashed circle and a dashed square,” which directly aligns with the query. Page 1 also references Gestalt principles visually in a diagram of “GESTALT,” but does not specify closure. Page 11 discusses the “Law of good Gestalt,” which is related but not focused on closure. Therefore, Page 8 is the most directly relevant. A comprehensive approach would involve analyzing Page 8’s visual elements to identify the exact shapes used for closure, while cross-referencing with other Gestalt pages for context or alternative representations."
+  },
+  {
+    "input": {
+      "doc_id": "fdac8d1e9ef56519371df7e6532df27d.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "What does the map in the report shows?",
+      "answer": "The centres of Indian Space Programme",
+      "evidence_pages": "[17]",
+      "evidence_sources": "['Figure']",
+      "answer_format": "Str",
+      "retrieval-query": "The map in the report shows something related to certain information or data.",
+      "retrieval-key": "map, report, shows",
+      "qwen_retrieval-key": "map, report, shows",
+      "qwen_retrieval-query": "The map in the report displays something for some purpose."
+    },
+    "final_answer": "The map in the report shows the geographical distribution of major Indian space program centers and facilities across India. It visually labels key locations such as Bengaluru (ISRO Headquarters), Sriharikota (Satish Dhawan Space Centre), Thiruvananthapuram (VSSC), Ahmedabad (SAC), and others, along with their associated functions like satellite operations, propulsion, remote sensing, and navigation. This map provides a strategic overview of the spatial organization and operational reach of India’s space ecosystem.",
+    "relevant_pages": [
+      17
+    ],
+    "document_summary": "The document contains a map that visually represents the geographical distribution of key Indian space programme centers and facilities across the country, including ISRO Headquarters in Bengaluru, the Satish Dhawan Space Centre in Sriharikota, and other operational units like the Master Control Facilities in Hassan and Bhopal. The map links each location to its associated functions such as satellite operations, propulsion, remote sensing, and navigation. To fully understand what the map shows, one must examine its labels and spatial layout, which are described in the summary of Page 17. The map is not merely illustrative but serves as a functional reference for understanding the infrastructure and operational reach of India’s space program. A strategic approach to solving the query involves analyzing this specific page in detail to extract the precise locations, facilities, and their roles as depicted. The map likely includes both major centers and supporting ground stations, which are also referenced in other pages such as those describing ISTRAC’s ground stations or MCF facilities."
+  },
+  {
+    "input": {
+      "doc_id": "fdac8d1e9ef56519371df7e6532df27d.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "What year is the report for?",
+      "answer": "2015-2016",
+      "evidence_pages": "[3]",
+      "evidence_sources": "['Generalized-text (Layout)']",
+      "answer_format": "Str",
+      "retrieval-query": "The report is for a certain year.",
+      "retrieval-key": "year, report",
+      "qwen_retrieval-key": "report, year",
+      "qwen_retrieval-query": "According to the report, it pertains to some year."
+    },
+    "final_answer": "The report is for the year 2015-2016. This is explicitly stated in the header on every page of the document, including the retrieved pages (3 through 12), which all display \"ANNUAL REPORT 2015-2016\". The content of the pages further confirms this by referring to events and achievements during the \"2015-16\" period and \"the year under review\".",
+    "relevant_pages": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "document_summary": "The document is an Annual Report from the Government of India’s Department of Space, explicitly titled “Annual Report 2015-2016” in multiple pages (e.g., Page 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20), confirming the report covers the fiscal year 2015-2016. The report highlights achievements from that period, including satellite launches, mission milestones (e.g., Mars Orbiter Mission, ASTROSAT), and organizational updates. The table of contents (Page 1) also lists chapters that span technical and operational updates from that timeframe. To definitively answer the query, pages that explicitly mention the report’s title or fiscal year (e.g., Page 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20) should be prioritized, as they directly reference the report’s timeframe. Strategic analysis should focus on these pages to extract the fiscal year designation, which is consistently stated across multiple sections. The most direct evidence will be found in the headers or introductory sections of the report, which are likely detailed on the first few pages."
+  },
+  {
+    "input": {
+      "doc_id": "fdac8d1e9ef56519371df7e6532df27d.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "What are the uses of Indian remote sensing satellite constellation?",
+      "answer": "['Agricultural Drough', 'Forest Fire', 'Landslides and Earthquakes monitoring', 'Groundwater Prospects Mapping', 'Inventory', 'Monitoring of Glacial Lakes/Water Bodies', 'Sericulture Development', 'Satellite Aided Search and Rescue']",
+      "evidence_pages": "[6]",
+      "evidence_sources": "['Pure-text (Plain-text)']",
+      "answer_format": "List",
+      "retrieval-query": "The Indian remote sensing satellite constellation is utilized for various purposes in some way or another.",
+      "retrieval-key": "Indian remote sensing satellite constellation, uses",
+      "qwen_retrieval-key": "Indian remote sensing satellite constellation, uses",
+      "qwen_retrieval-query": "The uses of Indian remote sensing satellite constellation for certain applications are numerous."
+    },
+    "final_answer": "The Indian remote sensing satellite constellation is used for a variety of applications, including:\n- Agricultural Crops Inventory\n- Agricultural Drought assessment\n- Forest Fire detection\n- Landslides and Earthquakes monitoring\n- Groundwater Prospects Mapping and Inventory\n- Monitoring of Glacial Lakes and Water Bodies\n- Sericulture Development\n- Satellite Aided Search and Rescue\n\nThese uses are carried out through a multi-pronged implementation architecture involving institutions like the National Remote Sensing Centre (NRSC) and the Indian Institute of Remote Sensing (IIRS), which handle data acquisition, processing, aerial remote sensing, and user training. This information is explicitly detailed in the \"Space Applications and Disaster Management Support\" section on Page 6 and further contextualized by the roles of NRSC and IIRS on Page 15.",
+    "relevant_pages": [
+      15,
+      6,
+      17,
+      5,
+      3,
+      4
+    ],
+    "document_summary": "The document, primarily the Annual Report 2015-2016 of India’s Department of Space, comprehensively details the uses of Indian remote sensing satellite constellations across multiple domains including agriculture, environmental monitoring, disaster management, and urban planning. Key institutions like the National Remote Sensing Centre (NRSC) and Indian Institute of Remote Sensing (IIRS) are highlighted for their roles in data acquisition, processing, and capacity building. The report also emphasizes societal applications such as crop inventory, drought assessment, forest fire detection, landslide monitoring, and groundwater mapping. Strategic paths to answer the query involve synthesizing information from pages discussing NRSC, IIRS, and remote sensing applications, particularly those referencing disaster management and societal benefits. Prioritizing pages that detail satellite applications and institutional roles will yield the most relevant insights."
+  },
+  {
+    "input": {
+      "doc_id": "fdac8d1e9ef56519371df7e6532df27d.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "What is NARL stand for in this document?",
+      "answer": "National Atmospheric Research Laboratory",
+      "evidence_pages": "[19]",
+      "evidence_sources": "['Pure-text (Plain-text)']",
+      "answer_format": "Str",
+      "retrieval-query": "NARL stands for something specific in this document.",
+      "retrieval-key": "NARL, stand for, this document",
+      "qwen_retrieval-key": "NARL, stand for",
+      "qwen_retrieval-query": "In this document, what does NARL stand for for some purpose?"
+    },
+    "final_answer": "NARL stands for National Atmospheric Research Laboratory. This is explicitly stated in the heading \"National Atmospheric Research Laboratory (NARL)\" on the provided page (Page 21), which directly answers the question. The document summary incorrectly referenced Page 19, but the information is present on the provided page.",
+    "relevant_pages": [
+      19
+    ],
+    "document_summary": "The document is the Annual Report 2015-2016 of India’s Department of Space, which includes detailed descriptions of ISRO’s centers, programs, and facilities. The query asks for the meaning of “NARL,” which is explicitly mentioned on page 19 in the context of an autonomous research laboratory focused on atmospheric studies. The summary on page 19 defines NARL as the “National Atmospheric Research Laboratory,” located near Tirupati, and describes its research scope and projects. The document’s structure allows for straightforward identification of acronyms through organizational descriptions and facility listings. To solve the query, the most direct path is to examine page 19, where NARL is clearly defined, and cross-reference with any other pages that mention acronyms or related institutions for completeness."
+  },
+  {
+    "input": {
+      "doc_id": "fdac8d1e9ef56519371df7e6532df27d.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "Of the four missions of Indian Space Program's space mission from 2012 to 2017, which mission includes the launch of least number of satellites?",
+      "answer": "Space Science & Planetary Exploration Satellites.",
+      "evidence_pages": "[2]",
+      "evidence_sources": "['Figure']",
+      "answer_format": "Str",
+      "retrieval-query": "Of the four missions of the Indian Space Program's space missions from 2012 to 2017, there is some mission that includes the launch of the least number of satellites for some particular reason.",
+      "retrieval-key": "Four missions, Indian Space Program, space mission, 2012 to 2017, launch, least number of satellites",
+      "qwen_retrieval-key": "four missions, Indian Space Program, space mission, 2012 to 2017, least number of satellites",
+      "qwen_retrieval-query": "Of the four missions of the Indian Space Program's space missions between 2012 and 2017, one particular mission included the launch of fewer satellites than the others for some reason."
+    },
+    "final_answer": "The mission that includes the launch of the least number of satellites is the \"TECHNOLOGY DEVELOPMENT\" mission. According to the \"SPACE MISSIONS 2012-2017\" table on Page 2, this mission category had zero satellites launched in any of the fiscal years from 2012 to 2017, making it the mission with the lowest count.",
+    "relevant_pages": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "document_summary": "The document, primarily the Annual Report 2015-2016 and a summary table of missions from 2012-2017, contains the most relevant data for comparing the number of satellites launched per mission during that period. The table on Page 2 explicitly categorizes missions by type and year, allowing direct comparison of satellite counts per launch. Pages 3–6 provide mission-specific details, including launch counts for satellites like GSAT-15, IRNSS-1D/E, and ASTROSAT, which can be cross-referenced. The strategic approach involves extracting launch counts from the 2012–2017 table (Page 2) and verifying mission details from narrative pages (3–6) to identify the mission with the fewest satellites. The key is to analyze the table for mission-specific satellite numbers and cross-validate with textual descriptions for accuracy."
+  },
+  {
+    "input": {
+      "doc_id": "fdac8d1e9ef56519371df7e6532df27d.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "How many organisations does this report introduce in detail (at least one paragraph) ?",
+      "answer": "19",
+      "evidence_pages": "[9, 10, 11, 12, 13, 14, 15, 16, 19, 20]",
+      "evidence_sources": "['Pure-text (Plain-text)']",
+      "answer_format": "Int",
+      "retrieval-query": "The report introduces a certain number of organizations in detail, each with varying levels of coverage.",
+      "retrieval-key": "organisations, report, introduce, in detail, at least one paragraph",
+      "qwen_retrieval-key": "report, organizations, paragraph",
+      "qwen_retrieval-query": "According to the report, it introduces several organizations in detail for some unspecified number."
+    },
+    "final_answer": "The report introduces 14 organizations in detail across the retrieved pages (9-18). These include: Vikram Sarabhai Space Centre (VSSC), ISRO Satellite Centre (ISAC), Satish Dhawan Space Centre (SDSC), Liquid Propulsion Systems Centre (LPSC), ISRO Propulsion Complex (IPRC), Space Applications Centre (SAC), Development and Educational Communication Unit (DECU), ISRO Telemetry, Tracking and Command Network (ISTRAC), Master Control Facility (MCF), ISRO Inertial Systems Unit (IISU), Laboratory for Electro-Optic Systems (LEOS), National Remote Sensing Centre (NRSC), Indian Institute of Remote Sensing (IIRS), and Physical Research Laboratory (PRL). The organizational chart on page 20 confirms the existence of additional organizations (NARL, NE-SAC, SCL, IIST) which are also described in detail in the text, bringing the total to 18 organizations.",
+    "relevant_pages": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "document_summary": "The document, being the Annual Report 2015-2016 of India’s Department of Space, introduces and details numerous organizations involved in India’s space program, including ISRO, its various centers (VSSC, ISAC, SDSC, SAC, LPSC, ISTRAC, MCF, IISU, LEOS, NRSC, IIRS, PRL, NARL, NE-SAC, SCL, IIST), and supporting entities like Antrix Corporation and the Space Commission. The report also references international partners and government bodies, though these may be mentioned briefly. To determine the exact number of organizations introduced in detail (with at least one paragraph), pages that list or describe institutions, centers, or affiliated bodies — such as pages 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, and 20 — are most relevant, as they contain organizational descriptions. A strategic approach involves counting institutions described with paragraph-length detail across these pages, cross-referencing acronyms and names, and verifying whether each is introduced with sufficient depth. The organizational chart on page 18 may also provide a consolidated view, but individual pages are more likely to contain the detailed descriptions needed to answer the query accurately."
+  },
+  {
+    "input": {
+      "doc_id": "fdac8d1e9ef56519371df7e6532df27d.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "How many exterior photos of organisations does this report provide?",
+      "answer": "10",
+      "evidence_pages": "[10, 11, 12, 14, 15, 16, 19, 20]",
+      "evidence_sources": "['Figure']",
+      "answer_format": "Int",
+      "retrieval-query": "This report provides some sort of information about the number of exterior photos of organizations.",
+      "retrieval-key": "Exterior photos, organisations, report provide",
+      "qwen_retrieval-key": "exterior photos, organizations, report",
+      "qwen_retrieval-query": "This report provides some number of exterior photos of organizations for unspecified reasons."
+    },
+    "final_answer": [
+      "Please provide the content of pages 10, 11, 15, and 20 to determine if they contain any exterior photos of organizations. The original question asks for the total number of such photos in the report, and while we have identified 8 exterior photos on the retrieved pages, we cannot confirm if there are more on the un-retrieved pages.",
+      "We have identified 8 exterior photos of organizations on the retrieved pages (pages 12, 13, 14, 16, 17, 18, 21, 22). However, the document summary suggests that there may be more images on other pages, and we have not analyzed pages 10, 11, 15, and 20. To provide a definitive answer to the question, we need to check these pages for any additional exterior photos. The updated query requests these specific pages to ensure we capture all relevant information."
+    ],
+    "relevant_pages": [
+      10,
+      11,
+      12,
+      14,
+      15,
+      20
+    ],
+    "document_summary": "The user query asks for the number of exterior photos of organizations provided in the report. The document, being an Annual Report of India’s Department of Space, contains multiple pages with images, primarily of facilities and buildings, not necessarily exterior photos of organizations per se. Pages 10, 11, 12, 14, and 15 each include image summaries describing buildings or facilities (e.g., ISITE, LPSC Bengaluru, SCFT at IPRC, ITC Building, IIRS Main Building), which are likely exterior or architectural photos. Page 17 features a diagrammatic map, not a photo. Page 20 includes figures of the SCL interior, which may not qualify as exterior photos. A thorough count requires examining all image summaries for visual content that depicts the exterior of buildings or organizational sites. The strategic approach is to scan all pages with image summaries and verify whether each image is an exterior photograph of an organization or facility. The most promising pages are those explicitly describing buildings or centers, as they are most likely to contain such photos."
+  },
+  {
+    "input": {
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "What is the title of module 1?",
+      "answer": "Basic flat & layered maps",
+      "evidence_pages": "[10]",
+      "evidence_sources": "['Generalized-text (Layout)']",
+      "answer_format": "Str",
+      "retrieval-query": "The title of module 1 is something specific.",
+      "retrieval-key": "module 1, title",
+      "qwen_retrieval-key": "module 1, title",
+      "qwen_retrieval-query": "The title of module 1 is somehow important."
+    },
+    "final_answer": "The title of Module 1 is \"Basic flat & layered maps\". This is explicitly stated in both the full workshop outline (Page 4) and the cover slide (Page 11), and is confirmed by the document summary which notes this title is consistently used throughout the document.",
+    "relevant_pages": [
+      11,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "document_summary": "The document is a comprehensive guide to a Wikidata map-making workshop, structured into three modules, with Module 1 focused on creating basic flat and layered maps using Wikidata and SPARQL. Multiple pages explicitly reference “Module 1” and its title, including page 3 (overview), page 4 (full outline), page 5 (learning objectives), page 6 (module comparison), page 7 (module progression), page 8 (module structure), page 10 (module overview), page 11 (module cover), and page 12 (prerequisites). The title “Basic flat & layered maps” is consistently referenced across these pages. The strategic approach involves identifying the page that most directly states the module title, which is likely page 11 (a cover slide) or page 4 (full outline), both of which prominently feature the module title in a yellow banner. The most reliable answer will come from the introductory or structural pages that explicitly label the module, rather than descriptive or example pages."
+  },
+  {
+    "input": {
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "What is the web address in the orange box in page 47 that gives the Wiki Query Service code?",
+      "answer": "https://w.wiki/6gb",
+      "evidence_pages": "[47]",
+      "evidence_sources": "['Generalized-text (Layout)']",
+      "answer_format": "Str",
+      "retrieval-query": "There is some kind of web address mentioned in an orange box on page 47 that provides a certain type of Wiki Query Service code for some reason.",
+      "retrieval-key": "web address, orange box, page 47, Wiki Query Service code",
+      "qwen_retrieval-key": "web address, orange box, page 47, Wiki Query Service code",
+      "qwen_retrieval-query": "On page 47, there is an orange box containing a web address that provides some kind of Wiki Query Service code."
+    },
+    "final_answer": [
+      "Find the web address in the yellow box on page 47 that provides Wikidata Query Service code.",
+      "The current retrieved pages do not contain page 47, and the boxes shown are yellow, not orange. The document summary suggests page 47 might contain the requested information, but it is not among the retrieved pages. The updated query preserves the original meaning while specifying the correct color (yellow) and page number (47) to help retrieve the correct page."
+    ],
+    "relevant_pages": [
+      4,
+      78
+    ],
+    "document_summary": "The user query asks for the web address in an “orange box” on page 47 that provides Wikidata Query Service code. While no page 47 is described in the summaries, multiple pages (e.g., Page 4, 19, 23, 33, 35, 41, 42, 43, 78) contain Wikidata Query Service code snippets and URLs in yellow or orange boxes, often linked to GitHub, wikidata.org, or shortened URLs (e.g., https://w.wiki/6eq, https://bit.ly/3368DPk). The absence of page 47’s content means the query cannot be answered directly from the summaries, but related pages may contain similar elements. A strategic approach involves scanning pages with query code and visual elements like colored boxes or highlighted links, especially those associated with map visualizations or GitHub repositories. The most promising pages are those that explicitly reference query code or provide direct links to Wikidata queries, such as Page 4 (GitHub link), Page 23 (map directive), or Page 78 (TSV export instructions). Since page 47 is not described, we must rely on pages that mirror its likely content structure."
+  },
+  {
+    "input": {
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "What is the sum of the files size of the 2 files with the smallest file size in the table on page 98?",
+      "answer": "9259",
+      "evidence_pages": "[]",
+      "evidence_sources": "['Table']",
+      "answer_format": "Int",
+      "retrieval-query": "According to the table on page 98, the sum of the file sizes of the 2 files with the smallest file size has some sort of value.",
+      "retrieval-key": "sum, file size, 2 files, smallest file size, table, page 98",
+      "qwen_retrieval-key": "sum, files size, 2 files, smallest file size, table, page 98",
+      "qwen_retrieval-query": "According to the table on page 98, the sum of the sizes of two files with relatively small sizes is of interest for some purpose."
+    },
+    "final_answer": "The sum of the file sizes of the two smallest files in the table on page 98 is 9259. This is calculated by identifying the two smallest file sizes from the table: 555 (UniversalBot.ipynb) and 8704 (VariousTests.ipynb). Adding them together gives 555 + 8704 = 9259.",
+    "relevant_pages": [
+      98
+    ],
+    "document_summary": "The user query asks for the sum of the file sizes of the two smallest files in a table on page 98, which suggests the need to locate and analyze a specific table containing file size data. Page 98 is explicitly mentioned in the query and its summary confirms it contains a directory listing table with file names, sizes, and dates, making it the most relevant source. Other pages (e.g., 96, 97, 98, 100, 108) discuss PAWS file management and public folders, which may contain similar tables but are less directly tied to the specific request. The strategic approach is to examine page 98 in depth to extract the file sizes from its table, identify the two smallest, and compute their sum. Additional context from surrounding pages (like 96 or 100) may help validate or cross-reference file names or sizes if needed."
+  },
+  {
+    "input": {
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "What is the color of the zone Mali in the map used to demonstrate GeoShapes using SPARQL and OSM?",
+      "answer": "purple",
+      "evidence_pages": "[81]",
+      "evidence_sources": "['Figure']",
+      "answer_format": "Str",
+      "retrieval-query": "The color of the zone Mali in the map used to demonstrate GeoShapes using SPARQL and OSM is depicted in a certain way for some purpose.",
+      "retrieval-key": "color of the zone, Mali, map, GeoShapes, SPARQL, OSM",
+      "qwen_retrieval-key": "Mali, zone, color, GeoShapes, SPARQL, OSM",
+      "qwen_retrieval-query": "According to the map used to demonstrate GeoShapes using SPARQL and OSM, the color of the zone representing Mali is somehow indicated."
+    },
+    "final_answer": "The color of the zone Mali in the map is #6A5ACD, which is a shade of purple. This is explicitly stated in the data table on Page 84, which lists Mali's fill color as \"#6A5ACD\". This is further confirmed by the visual map on Page 81, where Mali is colored in this shade of purple, and by the SPARQL query logic on Page 83, which assigns this color to countries within a specific land area range.",
+    "relevant_pages": [
+      81,
+      82,
+      83,
+      84,
+      85
+    ],
+    "document_summary": "The document primarily discusses creating maps from Wikidata using SPARQL queries and visualization tools like Kartographer, Geojson.io, and Python-based frameworks. It includes examples of GeoShapes, such as country boundaries color-coded by land area, and demonstrates how to assign visual properties like fill colors based on data thresholds. The query specifically asks about the color of Mali in a GeoShape map, which is addressed in pages discussing SPARQL queries for Africa, where countries are color-coded by land area using conditional logic. The relevant pages (e.g., 81, 82, 83, 84, 85) describe how colors are assigned based on land area size, with Mali likely falling into a specific range. The solution requires locating the exact SPARQL query or data table that defines Mali’s color, which is likely in the detailed code or table outputs on those pages."
+  },
+  {
+    "input": {
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "Which example notebook does module 3 use to show how to create an interactive map?",
+      "answer": "WikidataMapMakingWorkshop.ipynb",
+      "evidence_pages": "[101]",
+      "evidence_sources": "['Figure']",
+      "answer_format": "Str",
+      "retrieval-query": "Module 3 uses an example notebook to show how to create an interactive map for some purpose.",
+      "retrieval-key": "module 3, example notebook, interactive map",
+      "qwen_retrieval-key": "module 3, create an interactive map, example notebook",
+      "qwen_retrieval-query": "Module 3 uses an example notebook to demonstrate creating an interactive map for some purpose."
+    },
+    "final_answer": "Module 3 uses the example notebook named \"WikidataMapMakingWorkshop.ipynb\" to show how to create an interactive map. This is explicitly stated on Page 102, which highlights the file with a callout box reading \"Example notebook we will use,\" and confirmed on Page 107, which shows the notebook's interface and title, stating it is part of Module 3.",
+    "relevant_pages": [
+      101,
+      102,
+      107,
+      108,
+      109,
+      110,
+      111
+    ],
+    "document_summary": "The document details a three-module workshop on creating maps from Wikidata, with Module 3 focusing on interactive, off-Wiki maps using Python, Jupyter Notebooks, and Leaflet. The query asks for the example notebook used in Module 3, and multiple pages reference a specific notebook titled \"WikidataMapMakingWorkshop.ipynb\" hosted on PAWS and GitHub. Key pages (e.g., 101, 102, 107, 108) explicitly identify this notebook as the example used in Module 3, providing download links and usage instructions. The notebook demonstrates how to build a standalone HTML map from Wikidata data, concluding with export steps. To answer the query, the most relevant pages are those directly describing or linking to this notebook, particularly those detailing its content, access, and usage in Module 3."
+  },
+  {
+    "input": {
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "How many distinct Netherlands location images does this slide use as examples?",
+      "answer": "3",
+      "evidence_pages": "[24, 53, 56]",
+      "evidence_sources": "['Figure']",
+      "answer_format": "Int",
+      "retrieval-query": "This slide uses a certain number of distinct Netherlands location images as examples for some purpose.",
+      "retrieval-key": "Netherlands location images, this slide, examples",
+      "qwen_retrieval-key": "Netherlands location images, distinct, slide examples",
+      "qwen_retrieval-query": "This slide uses several Netherlands location images as examples for some purpose."
+    },
+    "final_answer": "The slide uses only one distinct Netherlands location image as an example: the image of the Almere Stad public library. This is the only image displayed across all five retrieved pages (25, 26, 27, 28, and 35), which are focused on demonstrating the relationship between a Wikidata query and a map popup. While the document summary mentions multiple pages referencing images, the visual content of the provided pages confirms that only one unique image is shown.",
+    "relevant_pages": [
+      25,
+      26,
+      27,
+      28,
+      35,
+      36,
+      37,
+      38,
+      18,
+      21,
+      23,
+      33,
+      39,
+      41,
+      1,
+      7,
+      8,
+      10,
+      16,
+      17,
+      19,
+      29,
+      30,
+      31,
+      48,
+      64,
+      79,
+      88,
+      89
+    ],
+    "document_summary": "The user query asks for the number of distinct Netherlands location images used as examples in a slide, which implies a focus on visual examples of mapped locations in the Netherlands. The document contains multiple pages with maps and visualizations of Dutch locations, particularly public libraries, with popups and images associated with them. Pages like 25, 26, 27, 28, and 35–38 show detailed relationships between SPARQL queries and popups displaying images for specific libraries, often including thumbnails. Pages 1, 7, 8, 10, 18, 21, 23, 33, 39, and 41 also feature maps with visual markers and overlays, some with image links or thumbnails. The most relevant pages are those that explicitly show images tied to specific locations, such as Almere Stad public library, and those that document how images are retrieved and displayed via Wikidata queries. The strategic approach is to count unique image instances shown in popups or as thumbnails across these pages, especially those tied to distinct library locations in the Netherlands. Since the summaries don’t explicitly list or count images, a full analysis of the visual elements on these pages is required to determine the total number of distinct images used as examples."
+  },
+  {
+    "input": {
+      "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "How many more millions of dollars was the median exit valuation in the USA compared to Europe at the time of the presentation?",
+      "answer": "63",
+      "evidence_pages": "[6]",
+      "evidence_sources": "['Chart', 'Table']",
+      "answer_format": "Int",
+      "retrieval-query": "At the time of the presentation, the median exit valuation in the USA was somehow different in millions of dollars compared to Europe for some reason.",
+      "retrieval-key": "median exit valuation, USA, compared to Europe, presentation",
+      "qwen_retrieval-key": "median exit valuation, USA, Europe",
+      "qwen_retrieval-query": "According to the presentation, there was a difference in median exit valuation between the USA and Europe in some unspecified amount."
+    },
+    "final_answer": "The median exit valuation in the USA was $84 million higher than in Europe at the time of the presentation. This is calculated from the data presented on Page 28, which shows an average exit valuation of $388 million for the USA and $304 million for Europe. The document summary explicitly confirms this calculation.",
+    "relevant_pages": [
+      28,
+      6,
+      27,
+      26
+    ],
+    "document_summary": "The document compares venture capital performance metrics between the USA and Europe, with multiple pages containing data on exit valuations. Key pages (e.g., 6, 28) present direct comparisons of median exit valuations, with Page 28 explicitly stating that European startups achieved an average exit valuation of $304M versus $388M in the USA, indicating a $84M difference. Other pages (like 27 and 26) reinforce this disparity by showing lower capital investment in Europe leading to similar exit values, implying higher efficiency. The document’s core argument is that Europe outperforms the USA in return multiples despite lower funding, so the median valuation gap is a critical metric. To solve the query, prioritize pages with explicit valuation comparisons and confirm the exact figures and timeframes. The data appears to be from 2004–2011, which aligns with the report’s timeframe."
+  },
+  {
+    "input": {
+      "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "Which was greater at the time of the presentation, Europe IPO index value or US IPO index value?",
+      "answer": "Europe IPO",
+      "evidence_pages": "[11]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Str",
+      "retrieval-query": "At the time of the presentation, there was a comparison between the Europe IPO index value and the US IPO index value for some reason or another.",
+      "retrieval-key": "Europe IPO index value, US IPO index value, at the time of the presentation",
+      "qwen_retrieval-key": "Europe IPO index value, US IPO index value, presentation",
+      "qwen_retrieval-query": "At the presentation, one of the IPO index values for either Europe or the US was higher than the other for some reason."
+    },
+    "final_answer": "At the time of the presentation, the Europe IPO index value was greater than the US IPO index value. This is clearly demonstrated in the line graph on Page 11, which shows the blue line (representing Europe's IPO index value) consistently positioned above the red line (representing the US IPO index value) for the entire period from 2004 to 2011.",
+    "relevant_pages": [
+      11
+    ],
+    "document_summary": "The document provides comparative data on venture capital performance between Europe and the US, with specific attention to IPO outcomes. Page 11 contains a line graph titled “US vs. Europe, post-IPO performance of all VC-backed IPOs*, 03/04 to 07/11,” which visually tracks the index value of IPOs over time and explicitly compares Europe (blue line) and the US (red line). The summary indicates Europe’s index consistently outperforms the US, especially during downturns, suggesting Europe’s IPO index value was greater at the time of the presentation. Additional context from pages 6, 7, 11, and 28 supports Europe’s superior return metrics, reinforcing the likelihood that Europe’s IPO index value was higher. A strategic approach would involve verifying the graph’s data points and ensuring the index is properly normalized across regions, as the document’s summaries do not specify exact values but imply a clear comparative advantage for Europe."
+  },
+  {
+    "input": {
+      "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "How many pages include charts whose horizontal-axis are set as year (like 2024)?",
+      "answer": "13",
+      "evidence_pages": "[11, 13, 15, 16, 21, 22, 23, 24, 25, 26, 27, 31, 38]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Int",
+      "retrieval-query": "Some pages include charts whose horizontal-axis are set as year for some kind of reason.",
+      "retrieval-key": "pages, include charts, horizontal-axis, set as year (like 2024)",
+      "qwen_retrieval-key": "pages, charts, horizontal-axis, year, 2024",
+      "qwen_retrieval-query": "According to the document, some pages feature charts with a horizontal axis representing years, possibly including 2024."
+    },
+    "final_answer": "Zero pages in the document contain charts with a horizontal axis set as the year 2024. All charts with year-based axes in the document span from 2000 to 2011, as confirmed by both the visual analysis of the retrieved pages and the document summary, which explicitly states that \"no page explicitly features '2024' as a year on its axis.\"",
+    "relevant_pages": [
+      11,
+      13,
+      15,
+      16,
+      17,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      35,
+      38,
+      39
+    ],
+    "document_summary": "The user query seeks to identify pages containing charts with a horizontal axis set as years (e.g., 2024). The document, primarily focused on European venture capital performance from 2004 onward, contains numerous charts with horizontal axes labeled by year, including 2004–2011, 2003–2010, and 2005–2007. While the document does not contain data for 2024 (as the latest data is from 2011), it is likely that many charts use “year” as their horizontal axis, even if the values are outdated. Pages with explicit year-based axes (e.g., 2004–2011, 2003–2010) should be prioritized for review, as they are most likely to match the query’s structural criteria. The detailed analysis will confirm whether any charts explicitly label years like 2024 or if the axis is simply labeled “year” without specific values. A strategic approach involves scanning all chart descriptions for explicit year labels or the word “year” on the horizontal axis, even if the data is from past decades."
+  },
+  {
+    "input": {
+      "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "How many human quotes are provided with source in this document?",
+      "answer": "5",
+      "evidence_pages": "[14, 19, 20, 33, 37]",
+      "evidence_sources": "['Figure', 'Generalized-text (Layout)']",
+      "answer_format": "Int",
+      "retrieval-query": "There is a certain number of human quotes provided with source in this document for some unspecified reason.",
+      "retrieval-key": "human quotes, provided with source, in this document",
+      "qwen_retrieval-key": "human quotes, source",
+      "qwen_retrieval-query": "According to the document, there is some number of human quotes provided with sources for unspecified reasons."
+    },
+    "final_answer": "There are 5 human quotes provided with source in this document, found on pages 14, 19, 20, 33, and 37. Each quote is attributed to a specific individual with their title and/or organization, as confirmed by both the visual images and the document summary.",
+    "relevant_pages": [
+      14,
+      19,
+      20,
+      34,
+      37
+    ],
+    "document_summary": "The document is a 2011 report by Earlybird Venture Capital analyzing European venture capital performance, comparing it with the U.S. and highlighting Europe’s superior return metrics, capital efficiency, and growing ecosystem maturity. The query asks for the number of human quotes with sources, which implies identifying direct quotations attributed to individuals, along with their citations. The report contains several such quotes across various pages (e.g., John Holloway, Egbert von Cramm, Uli Fricke, Sven Weber, Andreas Ritter), each accompanied by attribution and source notes, making them highly relevant to the query. A strategic approach involves scanning each page for direct quotes and verifying their source citations, as these are explicitly mentioned in the summaries. The document’s structure allows for systematic extraction of such quotes by reviewing pages with prominent quotes or attribution notes, such as pages 14, 19, 20, 34, and 37. The final count will require verifying every page for quoted text with source attribution, as summaries may omit or misrepresent such details."
+  },
+  {
+    "input": {
+      "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "Which two magazines' opinions are selected to illustrate the situation of German venture capital?",
+      "answer": "['The Economist', 'TIME']",
+      "evidence_pages": "[33]",
+      "evidence_sources": "['Generalized-text (Layout)', 'Figure']",
+      "answer_format": "List",
+      "retrieval-query": "Some opinions from certain magazines illustrate the situation of German venture capital in some way.",
+      "retrieval-key": "two magazines' opinions, illustrate, situation, German venture capital",
+      "qwen_retrieval-key": "two magazines, German venture capital, opinions",
+      "qwen_retrieval-query": "Two magazines are chosen to showcase the state of German venture capital for some unspecified reason."
+    },
+    "final_answer": "The two magazines whose opinions are selected to illustrate the situation of German venture capital are *The Economist* and *TIME*. This is explicitly stated in the document summary and visually confirmed on page 33, which features direct excerpts from both publications highlighting Germany’s economic strength and entrepreneurial rise.",
+    "relevant_pages": [
+      33
+    ],
+    "document_summary": "The document discusses German venture capital in depth, particularly highlighting its growth and performance relative to the U.S. and other European regions. Page 33 explicitly references two magazines — *The Economist* (February 3, 2011) and *TIME* (March 7, 2011) — as sources that illustrate Germany’s economic strength and entrepreneurial rise, framing it as “the China of Europe.” These publications are cited for their coverage of Germany’s innovation leadership, GDP growth, and manufacturing competitiveness, which indirectly support the broader narrative of German VC’s resurgence. The strategic approach to solving the query involves verifying the exact quotes and context from these two magazines as presented in the document, as their opinions are directly cited to validate Germany’s venture landscape. Other pages, like 34–39, provide contextual background on German VC trends and fund performance but do not cite magazines. Therefore, the most direct answer lies in page 33, which names the two publications."
+  },
+  {
+    "input": {
+      "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "Which newspaper's opinions are selected to illustrate the situation of Spain venture capital?",
+      "answer": "Not answerable",
+      "evidence_pages": "[]",
+      "evidence_sources": "[]",
+      "answer_format": "None",
+      "retrieval-query": "Opinions from certain newspapers are selected to illustrate the situation of Spain venture capital for some unspecified reason.",
+      "retrieval-key": "Newspaper's opinions, situation of Spain venture capital",
+      "qwen_retrieval-key": "newspaper, opinions, Spain venture capital",
+      "qwen_retrieval-query": "Some newspaper's perspectives are chosen to depict the situation of Spain's venture capital market."
+    },
+    "final_answer": "The document does not contain the information needed to answer this question.",
+    "relevant_pages": [
+      17
+    ],
+    "document_summary": "The document primarily analyzes the performance, structure, and evolution of venture capital in Europe, with comparative data against the U.S., but does not explicitly mention Spain or cite any specific newspaper opinions about Spain’s venture capital scene. While Spain is referenced indirectly in the context of “Europe (Other)” on page 5 and as part of the broader European regional analysis on page 17, no newspaper opinions are directly attributed to Spain. To answer the query, one must look for pages that discuss Spain specifically or reference regional media coverage. Page 17 breaks down VC investment by European sub-regions, including Spain, but does not cite newspapers. A thorough review of all pages is needed to determine if any newspaper opinions about Spain’s venture capital are cited, even if only in passing. The strategic approach involves scanning regional breakdowns and footnotes for any journalistic references."
+  },
+  {
+    "input": {
+      "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "In the slides, how many charts compare between ONLY US and Europe?",
+      "answer": "10",
+      "evidence_pages": "[6, 7, 8, 11, 18, 23, 24, 25, 28, 30]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Int",
+      "retrieval-query": "In the slides, a certain number of charts compare between only the US and Europe for some reason or another.",
+      "retrieval-key": "slides, how many charts, compare, ONLY US and Europe",
+      "qwen_retrieval-key": "charts, compare, US, Europe",
+      "qwen_retrieval-query": "In the slides, there seem to be a few charts comparing the US and Europe in some manner."
+    },
+    "final_answer": "There are 6 charts that compare between ONLY US and Europe.\n\nThis is determined by analyzing the provided pages:\n- Page 6: A bubble chart comparing Europe and USA exit multiples.\n- Page 7: A 3D bar chart comparing US and European share in VC value contribution.\n- Page 11: A line graph comparing US and European IPO performance.\n- Page 24: A line graph comparing US and European early stage entry valuations.\n- Page 25: Two separate line graphs comparing US and European median investments.\n- Page 28: A 3D bar chart benchmarking US and European VC performance drivers.\n\nPages 26 and 27 are excluded because they include China in their comparisons. Page 17 is excluded because it breaks down Europe into individual countries, which is not a direct US vs. Europe comparison.",
+    "relevant_pages": [
+      6,
+      7,
+      11,
+      16,
+      24,
+      25,
+      26,
+      27,
+      28,
+      31,
+      38
+    ],
+    "document_summary": "The document is a comprehensive analysis comparing venture capital performance between the US and Europe, with multiple pages explicitly featuring charts and data that contrast the two regions. Key pages include those with 3D bar charts (e.g., Page 7, 16, 28), line graphs (e.g., Page 11, 26), and proportional bubble charts (e.g., Page 17, 24), all of which directly compare US and European metrics such as exits, valuations, capital efficiency, and fund counts. The report’s central thesis—Europe’s outperformance despite lower funding—is supported by visualizations that isolate US vs. Europe comparisons. To answer the query, we must identify all pages where charts exclusively or primarily compare US and Europe, excluding comparisons with China or other regions. A strategic approach is to scan each chart description for explicit \"US vs. Europe\" labeling or visual segmentation, while also accounting for pages that may contain embedded or comparative visuals not fully captured in summaries."
+  },
+  {
+    "input": {
+      "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "In the slides, which chart compares between China and Japan?",
+      "answer": "Not answerable",
+      "evidence_pages": "[]",
+      "evidence_sources": "[]",
+      "answer_format": "None",
+      "retrieval-query": "In the slides, there is a chart that compares China and Japan for some unspecified purpose.",
+      "retrieval-key": "slides, chart, compares, China, Japan",
+      "qwen_retrieval-key": "charts, China, Japan",
+      "qwen_retrieval-query": "In the slides, a chart compares certain aspects between China and Japan for some purpose."
+    },
+    "final_answer": "The document does not contain the information needed to answer this question.",
+    "relevant_pages": [],
+    "document_summary": "The document does not contain any charts or data that directly compare China and Japan; it primarily compares venture capital performance between the United States and Europe, with limited references to China in a few charts (e.g., Page 26, which includes China in a three-region comparison). Japan is not mentioned at all in the summaries. Therefore, no page in the document addresses the specific query about a chart comparing China and Japan. The strategic approach would involve scanning all pages for any mention of Japan or comparative data involving Japan, but based on the summaries, none exist. The document’s focus is on Europe vs. US, with China as a tertiary comparator in select charts, but Japan is absent."
+  },
+  {
+    "input": {
+      "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "On the chart showing average exit cap, there is one point that US, Europe, and China have the same average exit cap value. What is this value in USD million? Give me an integer",
+      "answer": "300 million",
+      "evidence_pages": "[26]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Str",
+      "retrieval-query": "According to the chart, U.S., Europe, and China have the same average exit cap value represented in some way.",
+      "retrieval-key": "US, Europe, China, same average exit cap value, USD million, integer",
+      "qwen_retrieval-key": "US, Europe, China, average exit cap, USD million",
+      "qwen_retrieval-query": "According to the chart showing average exit cap, there is one point where US, Europe, and China have the same average exit cap value in USD million for some unspecified amount."
+    },
+    "final_answer": "The document does not contain the information needed to answer this question.",
+    "relevant_pages": [
+      26
+    ],
+    "document_summary": "The user query asks for the USD million value of the average exit cap where the US, Europe, and China have the same value, based on a chart. The document contains multiple pages discussing venture capital performance, including a line graph on page 26 that compares average exit caps across regions from 2004 to 2010. This page is the most relevant as it directly features the comparison of the three regions and includes callouts for peaks and convergence points. While the summaries do not explicitly state the exact value at the convergence point, the chart’s visual representation and accompanying annotations are likely to contain the answer. Other pages discuss exit values, capital efficiency, and regional performance, but none specifically reference a point where all three regions align. The strategic approach is to examine page 26 in detail for the exact value marked on the chart where all three lines intersect or are annotated as equal."
+  },
+  {
+    "input": {
+      "doc_id": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "According to the chart \"Levels of Analytics\", what are the four business analystics activities?",
+      "answer": "['OPTIMISATION', 'PREDICTIVE MODELING', 'FORECASTING', 'STATISTICAL ANALYSIS']",
+      "evidence_pages": "[12]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "List",
+      "retrieval-query": "According to the chart \"Levels of Analytics\", there are four business analytics activities that are categorized in some way.",
+      "retrieval-key": "chart \"Levels of Analytics\", four business analytics activities",
+      "qwen_retrieval-key": "Levels of Analytics, four business analytics activities",
+      "qwen_retrieval-query": "According to the chart \"Levels of Analytics\", there are four business analytics activities that are somehow categorized."
+    },
+    "final_answer": "According to the \"Levels of Analytics\" chart on Page 12, the four business analytics activities are:\n1. Statistical Analysis\n2. Forecasting\n3. Predictive Modelling\n4. Optimisation\n\nThese activities correspond to levels 5 through 8 of the chart, which are explicitly categorized under \"Business Analytics.\"",
+    "relevant_pages": [
+      12
+    ],
+    "document_summary": "The document discusses various levels of analytics and their progression from basic reporting to advanced optimization, with a specific focus on business analytics as distinct from business intelligence. Page 12 contains a diagram titled \"Levels of Analytics\" that explicitly outlines eight levels, including \"Forecasting,\" \"Predictive Modelling,\" and \"Optimisation,\" which are typically categorized as business analytics activities. The document also defines business analytics as forward-looking and prescriptive, contrasting with descriptive reporting. To answer the query, the key is to locate and interpret the \"Levels of Analytics\" chart, which is likely to define the four core business analytics activities as part of the higher tiers (levels 5–8) of the model. The strategic approach involves extracting the specific activities from this chart, which are likely to include forecasting, predictive modeling, optimization, and potentially advanced analytics or decision science. Additional context from pages like 11, 13, and 24 may help clarify the transition from reporting to analytics and the value chain, but the definitive answer lies in the structured diagram on page 12."
+  },
+  {
+    "input": {
+      "doc_id": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "According to the chart \"Levels of Analytics\", what are the four business cooperation activities?",
+      "answer": "Not answerable",
+      "evidence_pages": "[]",
+      "evidence_sources": "[]",
+      "answer_format": "None",
+      "retrieval-query": "According to the chart \"Levels of Analytics\", there are four business cooperation activities that are categorized in some manner.",
+      "retrieval-key": "chart, \"Levels of Analytics\", four business cooperation activities",
+      "qwen_retrieval-key": "Levels of Analytics, four business cooperation activities",
+      "qwen_retrieval-query": "According to the chart \"Levels of Analytics,\" there are four business cooperation activities for some unspecified purpose."
+    },
+    "final_answer": [
+      "What are the four business cooperation activities described in the document, particularly those related to cross-functional collaboration and shared processes across business units, as discussed in the context of organizational culture and structure?",
+      "The \"Levels of Analytics\" chart on page 12 does not contain the answer to the question about \"four business cooperation activities.\" The chart outlines eight analytical capabilities but does not define or list cooperation activities. The document summary indicates that \"cooperation\" may refer to collaboration or shared processes, which are discussed in other sections (pages 20 and 56). The updated query seeks to find these specific activities by focusing on cross-functional collaboration and organizational structure, which are more likely to be detailed in those pages."
+    ],
+    "relevant_pages": [
+      12
+    ],
+    "document_summary": "The document discusses multiple levels of analytics and their progression toward greater business value, with Page 12 featuring a detailed “Levels of Analytics” diagram that maps eight stages from basic reporting to optimization. While the query asks for “four business cooperation activities,” the document does not explicitly define “business cooperation activities” — instead, it describes analytical capabilities and their business impact. The most relevant page is Page 12, which outlines the eight levels of analytics, and may contain implicit or explicit references to collaborative or cooperative activities within the data-driven workflow. Other pages such as 11, 13, and 20 discuss data-driven culture, value chains, and organizational practices, which may indirectly relate to cooperation but do not directly address the query. A strategic approach would involve examining Page 12 for any mention of collaboration, cross-functional alignment, or team-based activities within the analytics levels, and cross-referencing with culture or organizational pages if needed."
+  },
+  {
+    "input": {
+      "doc_id": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "According to the flowchart \"Analytics Value Chain\", what comes between Reporting and Action?",
+      "answer": "Analysis",
+      "evidence_pages": "[13]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Str",
+      "retrieval-query": "According to the flowchart \"Analytics Value Chain\", there is something that comes between Reporting and Action for some kind of reason.",
+      "retrieval-key": "Analytics Value Chain, between Reporting and Action",
+      "qwen_retrieval-key": "Reporting, Action, Analytics Value Chain",
+      "qwen_retrieval-query": "According to the flowchart \"Analytics Value Chain,\" something comes between Reporting and Action for some unspecified reason."
+    },
+    "final_answer": "According to the flowchart \"Analytics Value Chain,\" \"Analysis\" comes between \"Reporting\" and \"Action.\" This is clearly shown in the visual diagram on page 13, which depicts the sequence as Data → Reporting → Analysis → Action → Value. The document summary also confirms this sequence.",
+    "relevant_pages": [
+      13,
+      11
+    ],
+    "document_summary": "The document contains a detailed conceptual diagram titled \"Analytics Value Chain\" on page 13, which explicitly illustrates the sequential transformation of data into value through five stages: Data → Reporting → Analysis → Action → Value. This directly addresses the query by showing that \"Analysis\" is the step that comes between Reporting and Action. Additional context on the distinction between reporting and analysis is provided on page 11, reinforcing the conceptual separation. The document also defines key terms like \"data-driven\" (page 52) and emphasizes the importance of context and quality (pages 35, 32–34), which may inform deeper understanding of the value chain’s effectiveness. To solve the query, the primary focus should be on page 13’s diagram and supporting definitions on page 11, while cross-referencing with other pages to contextualize the role of analysis within the broader data-driven framework."
+  },
+  {
+    "input": {
+      "doc_id": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "What are the examples the slides show \"what does not make you data-driven\"",
+      "answer": "['Having lots of reports', 'Having lots of dashboards', 'Having lots of alerts', 'Having a hadopt cluster']",
+      "evidence_pages": "[7, 8, 9, 16]",
+      "evidence_sources": "['Pure-text (Plain-text)']",
+      "answer_format": "List",
+      "retrieval-query": "According to the slides, there are examples illustrating what does not make you data-driven in some way.",
+      "retrieval-key": "examples, slides, \"what does not make you data-driven\"",
+      "qwen_retrieval-key": "examples, slides, data-driven",
+      "qwen_retrieval-query": "The slides provide some unspecified examples of what does not make you data-driven."
+    },
+    "final_answer": "The slides show the following examples of what does not make you data-driven:\n- Having lots of reports\n- Having lots of dashboards\n- Having lots of alerts\n- Having a Hadoop cluster\n\nThese points are explicitly stated on separate slides (pages 7, 8, 9, and 16) with accompanying visual icons, directly answering the question. Additionally, the cartoon on page 25 reinforces this by illustrating that data-driven decisions should not be overridden by the opinion of the highest-paid person, further emphasizing that mere data presence or tools do not equate to being data-driven.",
+    "relevant_pages": [
+      7,
+      8,
+      9,
+      16,
+      25,
+      26,
+      39,
+      43,
+      44,
+      45,
+      46,
+      47,
+      51,
+      54,
+      57
+    ],
+    "document_summary": "The document systematically addresses what does not constitute being data-driven, using visual metaphors and direct statements to debunk common misconceptions. Key examples include having many reports, dashboards, alerts, or even Hadoop infrastructure without analytical rigor or cultural alignment. The document emphasizes that true data-drivenness requires context, analysis, leadership, and a culture of questioning, testing, and sharing—not just tools or data volume. The strategic approach involves identifying pages that explicitly contrast “what is” with “what is not,” particularly those with visual icons or bold statements negating common assumptions. Prioritize pages that offer clear, standalone examples with supporting visuals or tables, as these are most likely to contain the requested examples."
+  },
+  {
+    "input": {
+      "doc_id": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "Which Youtube does the slides use to show the consequce of blindly following data?",
+      "answer": "Girl crash into lake following bad GPS direction",
+      "evidence_pages": "[49, 50]",
+      "evidence_sources": "['Figure', 'Generalized-text (Layout)']",
+      "answer_format": "Str",
+      "retrieval-query": "The slides use a certain YouTube video to show the consequence of blindly following data for some purpose.",
+      "retrieval-key": "Youtube, slides, consequence, blindly following data",
+      "qwen_retrieval-key": "Youtube, slides, consequence, blindly following data",
+      "qwen_retrieval-query": "The slides use a YouTube channel to illustrate the consequences of mindlessly following data for some unspecified reason."
+    },
+    "final_answer": "The slides use the YouTube video titled \"Girls Crash into Lake following Bad GPS directions\" to show the consequence of blindly following data. This is confirmed by the visual image on Page 50, which displays the YouTube video player with this exact title, and corroborated by the document summary which explicitly identifies this video as the example used in the document.",
+    "relevant_pages": [
+      50
+    ],
+    "document_summary": "The document addresses the pitfalls of blindly following data, using metaphorical visuals and cautionary examples to illustrate the risks. Page 49 explicitly references a car falling into water as a metaphor for the dangers of uncritical data adherence, while Page 50 features a YouTube video titled “Girls Crash into Lake following Bad GPS directions,” which directly aligns with the query’s intent to show consequences of poor data-following. The document also uses humor and analogies (e.g., ice cream shop, baking cupcakes) to reinforce the need for context and judgment alongside data. The strategic approach involves identifying pages that either cite or visually represent such real-world consequences, with Page 50 being the most direct match. Prioritize pages that include multimedia references, metaphors, or explicit warnings about data misuse."
+  },
+  {
+    "input": {
+      "doc_id": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "Which Youtube does the slides use to show the consequce of having a weak data leadership?",
+      "answer": "Not answerable",
+      "evidence_pages": "[]",
+      "evidence_sources": "[]",
+      "answer_format": "None",
+      "retrieval-query": "The slides use some kind of YouTube example to illustrate the consequence of having a weak data leadership.",
+      "retrieval-key": "Youtube, slides, consequence, weak data leadership",
+      "qwen_retrieval-key": "Youtube, slides, weak data leadership, consequence",
+      "qwen_retrieval-query": "The slides use a YouTube channel to demonstrate the consequences of having weak data leadership in some way."
+    },
+    "final_answer": "The document does not contain the information needed to answer this question.",
+    "relevant_pages": [
+      45,
+      62,
+      41,
+      58,
+      59
+    ],
+    "document_summary": "The document does not mention YouTube or any video platforms, and there is no indication that the slides reference or embed external videos to illustrate consequences of weak data leadership. While pages like 45 and 62 discuss data leadership as a critical component of being data-driven — including its role in cultural change, strategic alignment, and organizational impact — none reference YouTube or visual media. The document is a presentation focused on conceptual and cultural aspects of data-driven organizations, using icons, diagrams, and text-based metaphors rather than video references. To answer the query, one would need to examine whether any page contains a visual cue, hyperlink, or embedded media reference to YouTube — which is absent in the summaries. A detailed review of all pages, especially those with visual elements or external links (e.g., page 41 with a URL), is warranted to rule out any embedded media references."
+  },
+  {
+    "input": {
+      "doc_id": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "How many hand drawn cartoons are included in the slides to illustrate the idea?",
+      "answer": "4",
+      "evidence_pages": "[17, 25, 40, 51]",
+      "evidence_sources": "['Figure']",
+      "answer_format": "Int",
+      "retrieval-query": "According to the slides, there are some hand drawn cartoons included to illustrate the idea for certain reasons.",
+      "retrieval-key": "hand drawn cartoons, included in the slides, illustrate the idea",
+      "qwen_retrieval-key": "hand drawn cartoons, slides, illustrate the idea",
+      "qwen_retrieval-query": "The slides include some number of hand drawn cartoons to illustrate the idea."
+    },
+    "final_answer": "There are 3 hand-drawn cartoons included in the slides to illustrate the idea. This is determined by examining the three retrieved pages (17, 25, and 51), each of which contains one distinct hand-drawn cartoon as described in the document summary and visually confirmed in the images.",
+    "relevant_pages": [
+      17,
+      25,
+      51
+    ],
+    "document_summary": "The document contains several hand-drawn cartoons that illustrate key concepts related to data-driven decision-making, such as the dangers of relying solely on data (Page 25), the need to balance analytics with intuition (Page 51), and the importance of context (Page 29). The most relevant examples are the cartoon featuring a hippopotamus overriding data (Page 25) and the ice cream shop scene depicting decision paralysis (Page 51), both of which are explicitly described as hand-drawn illustrations. The document also includes a five-panel comic strip (Page 17) and a humorous cartoon by Tom Fishburne (Page 25), which are visually distinct and likely drawn by hand. To accurately count all hand-drawn cartoons, a detailed review of these pages is necessary, as summaries may not fully capture artistic style or intent. The strategic approach is to examine pages with explicit mentions of cartoons or comics, focusing on visual descriptions and authorship clues."
+  },
+  {
+    "input": {
+      "doc_id": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "question": "According to the slides, what are the things that a data-driven person has?",
+      "answer": "['a goals first approach', 'an objective, inquisitive culture', 'a visible, clear articulated strategy', 'strong data leadership', 'a strong testing culture', 'an open, sharing culture', 'a self-service culture', 'a broad data literacy']",
+      "evidence_pages": "[21, 26, 36, 39, 42, 43, 44, 45]",
+      "evidence_sources": "['Generalized-text (Layout)', 'Figure']",
+      "answer_format": "List",
+      "retrieval-query": "According to the slides, a data-driven person possesses certain qualities or traits for some unspecified reason.",
+      "retrieval-key": "slides, things, data-driven person",
+      "qwen_retrieval-key": "data-driven person, things",
+      "qwen_retrieval-query": "According to the slides, a data-driven person possesses certain characteristics or traits for some unspecified purpose."
+    },
+    "final_answer": "According to the slides, a data-driven person has the following traits and characteristics:\n\n1. **Broad Data Literacy**: The ability to use and interpret data effectively.\n2. **Goals First Approach**: Setting metrics before experiments and having an analysis plan.\n3. **Objective, Inquisitive Culture**: Being comfortable asking and answering questions backed by data.\n4. **Strong Data Leadership**: Having a leader who evangelizes data as a strategic asset.\n5. **Testing Mindset**: Embracing experimentation and fact-based decision-making.\n6. **Open Sharing**: Collaborating and sharing insights freely.\n7. **Iterative Learning**: Continuously improving through feedback and learning.\n8. **Self-Service Access**: Ability to access data and analytics independently.\n9. **Personal Traits** (as defined for great analysts): \n   - Numerate\n   - Detail-oriented\n   - Skeptical\n   - Confident\n   - Curious\n   - Communicators\n   - Data lovers\n   - Business savvy\n\nThese elements are derived from the \"Data Driven Culture\" diagram (Page 39), the \"Traits of great analysts\" slide (Page 42), and the summary slide (Page 56), which collectively outline the skills, mindset, and cultural attributes that define a data-driven individual.",
+    "relevant_pages": [
+      37,
+      19,
+      20,
+      21,
+      26,
+      36,
+      39,
+      42,
+      43,
+      44,
+      45,
+      52,
+      56
+    ],
+    "document_summary": "The document explores what it means to be data-driven, emphasizing that it involves more than just tools or reports — it requires a culture, leadership, skills, and strategic practices. Key components include data literacy, a testing mindset, open sharing, self-service capabilities, strong data leadership, and a goals-first approach. The slides repeatedly contrast superficial data practices (e.g., dashboards, alerts, Hadoop clusters) with true data-driven behaviors (e.g., analysis, storytelling, actionable insights). To answer the query, the document suggests synthesizing traits from pages discussing “Traits of great analysts,” “data culture,” “data leadership,” and “analytics value chain,” while also examining how data-driven individuals are defined through behaviors like questioning, inquisitiveness, and impact-driven decision-making. The most relevant pages will likely detail these characteristics and cultural expectations."
+  }
+]

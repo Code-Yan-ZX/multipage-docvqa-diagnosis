@@ -1,0 +1,78 @@
+# AAMR reproducible commands (conda env)
+conda activate qwen3vl
+
+# 1) Build visual page index
+python preprocess/aamr_build_page_index.py \
+  --input_file data/MMLongBench/samples.json \
+  --documents_dir data/MMLongBench/documents \
+  --summaries_dir data/MMLongBench/summary/qwen25_32b/summaries \
+  --embeddings_dir data/MMLongBench/embeddings \
+  --output_dir outputs/aamr/indexes \
+  --output_file outputs/aamr/indexes/page_visual_index.json \
+  --seed 42
+
+# 2) Build block/region graph index
+python preprocess/aamr_build_block_region_index.py \
+  --input_file data/MMLongBench/samples.json \
+  --documents_dir data/MMLongBench/documents \
+  --page_index_file outputs/aamr/indexes/page_visual_index.json \
+  --output_dir outputs/aamr/indexes \
+  --output_file outputs/aamr/indexes/block_region_index.json \
+  --seed 42
+
+# 3) Train verifier (includes weak-label data preparation)
+python preprocess/aamr_prepare_verifier_data.py \
+  --input_file data/MMLongBench/samples.json \
+  --summaries_dir data/MMLongBench/summary/qwen25_32b/summaries \
+  --page_index_file outputs/aamr/indexes/page_visual_index.json \
+  --block_index_file outputs/aamr/indexes/block_region_index.json \
+  --query_top_pages_file data/MMLongBench/query_top_pages/top_pages_k30_full.json \
+  --output_file outputs/aamr/verifier/train_features.jsonl \
+  --seed 42
+
+python aamr/verifier/train_verifier.py \
+  --train_features_file outputs/aamr/verifier/train_features.jsonl \
+  --output_dir outputs/aamr/verifier \
+  --seed 42
+
+# 4) Run AAMR end-to-end QA (aamr_full)
+python aamr/pipeline/run_aamr_chat.py \
+  --mode aamr_full \
+  --device cpu \
+  --input_file data/MMLongBench/samples.json \
+  --documents_dir data/MMLongBench/documents \
+  --summaries_dir data/MMLongBench/summary/qwen25_32b/summaries \
+  --page_index_file outputs/aamr/indexes/page_visual_index.json \
+  --block_index_file outputs/aamr/indexes/block_region_index.json \
+  --verifier_dir outputs/aamr/verifier \
+  --output_file outputs/aamr/results.json \
+  --qa_base_url http://127.0.0.1:8000/v1 \
+  --qa_model Qwen/Qwen3-VL-8B-Instruct \
+  --qa_api_key_file ./local_vllm_api_key \
+  --retrieval_base_url http://61.172.169.173:10883/v1 \
+  --retrieval_model zcjgpt3 \
+  --retrieval_api_key_file ./zcjgpt_api_key
+
+# 5) Evaluate with evaluation/evaluate_responses.py
+set -a
+source .env.evaluate_simpledoc
+set +a
+printf "%s\n" "$EVAL_LLM_API_KEY" > outputs/aamr/eval_api_key
+
+env -u ALL_PROXY -u all_proxy -u HTTP_PROXY -u http_proxy -u HTTPS_PROXY -u https_proxy \
+python evaluation/evaluate_responses.py \
+  --results_file outputs/aamr/results.json \
+  --ground_truth_file data/MMLongBench/samples.json \
+  --output_file outputs/aamr/eval_results.jsonl \
+  --model "$EVAL_LLM_MODEL" \
+  --base_url "$EVAL_LLM_SERVER" \
+  --api_key_file outputs/aamr/eval_api_key \
+  --add_notanswerable \
+  --n_jobs 1
+
+# 6) Compute SIN/MUL/UNA/OVERALL
+python evaluation/calc_sin_mul_una.py \
+  --eval_results_file outputs/aamr/eval_results.jsonl
+
+# Full ablation (3 modes) + auto summary to outputs/aamr/ablation_results.csv
+bash scripts/run_aamr.sh

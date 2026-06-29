@@ -1,0 +1,6 @@
+{
+  "method": "temperature_scaling",
+  "temperature": 1.55,
+  "val_nll": 0.9517723225950292,
+  "val_acc": 0.5116279069767442
+}

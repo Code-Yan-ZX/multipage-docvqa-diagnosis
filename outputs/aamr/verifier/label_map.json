@@ -1,0 +1,12 @@
+{
+  "label_to_id": {
+    "sufficient": 0,
+    "insufficient": 1,
+    "contradictory": 2
+  },
+  "id_to_label": {
+    "0": "sufficient",
+    "1": "insufficient",
+    "2": "contradictory"
+  }
+}

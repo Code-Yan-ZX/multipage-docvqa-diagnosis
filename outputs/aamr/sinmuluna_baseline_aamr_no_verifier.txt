@@ -1,0 +1,6 @@
+=== SIN/MUL/UNA ACC ===
+SIN ACC: 46.58% (n=483)
+MUL ACC: 20.17% (n=357)
+UNA ACC: 52.27% (n=220)
+OTHER ACC (answerable & no_pages): 50.00% (n=12)
+OVERALL ACC: 38.99% (n=1072)

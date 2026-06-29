@@ -1,0 +1,44 @@
+[
+  {
+    "input": {
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "According to the report, how do 5% of the Latinos see economic upward mobility for their children?",
+      "answer": "Less well-off",
+      "evidence_pages": "[5]",
+      "evidence_sources": "['Chart']",
+      "answer_format": "Str",
+      "retrieval-query": "According to the report, 5% of the Latinos view economic upward mobility for their children in a certain way.",
+      "retrieval-key": "5% of the Latinos, economic upward mobility, for their children",
+      "qwen_retrieval-key": "5%, Latinos, economic upward mobility, children",
+      "qwen_retrieval-query": "According to the report, 5% of the Latinos perceive economic upward mobility for their children in a certain way."
+    },
+    "final_answer": "According to the report, 5% of Latinos see their children as being less well off financially than they themselves are now. This is explicitly shown in the pie chart on Page 5 and the bar chart on Page 17, which both categorize this 5% group under the \"Less well off\" category.",
+    "relevant_pages": [
+      5,
+      17
+    ],
+    "document_summary": "The user query asks about the perspective of 5% of Latinos regarding economic upward mobility for their children. The document, a Pew Research Center report, discusses Latino optimism about their children’s financial future across multiple pages. Page 5 includes a pie chart showing that 72% of Latinos expect their children to be better off, 16% expect them to be about the same, and 5% expect them to be less well off — directly matching the query. Page 17 further elaborates on this, noting that 5% of Latinos expect their children to be less well off, with variations by age and education. The report consistently uses “Latino” and “Hispanic” interchangeably (Page 2), and the methodology (Pages 19–21) ensures the sample is representative. To solve the query, we should focus on pages with demographic breakdowns of child economic expectations, particularly those mentioning the 5% group. The most direct answer is in Page 5’s figure and Page 17’s table, which both explicitly state this 5% figure and its context."
+  },
+  {
+    "input": {
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "doc_type": "Research report / Introduction",
+      "question": "According to the report, which one is greater in population in the survey? Foreign born Latinos, or the Latinos interviewed by cellphone?",
+      "answer": "Latinos interviewed by cellphone",
+      "evidence_pages": "[19, 20]",
+      "evidence_sources": "['Table']",
+      "answer_format": "Str",
+      "retrieval-query": "According to the report, there is some indication about the population size of either foreign born Latinos or Latinos interviewed by cellphone in the survey.",
+      "retrieval-key": "population, survey, Foreign born Latinos, Latinos interviewed by cellphone",
+      "qwen_retrieval-key": "Foreign born Latinos, Latinos interviewed by cellphone",
+      "qwen_retrieval-query": "According to the report, one group in the survey, either foreign-born Latinos or those interviewed by cellphone, seems to be greater in population for some unspecified reason."
+    },
+    "final_answer": "According to the report, the Latinos interviewed by cellphone (1,051) are greater in population than the foreign-born Latinos (795). This is determined by comparing the sample sizes provided in the \"2015 National Survey of Latinos details\" table on page 18 (795 foreign-born) and the \"Interviews by Strata\" table on page 19 (1,051 cellphone interviews).",
+    "relevant_pages": [
+      19,
+      20
+    ],
+    "document_summary": "The user query asks for a comparison of population size between “Foreign born Latinos” and “Latinos interviewed by cellphone” based on the survey methodology described in the Pew Research Center report. The document’s methodology section (Pages 19–21) details sampling procedures, including stratification by landline and cellphone access, and provides sample sizes for U.S.-born and foreign-born groups. Page 19 explicitly states the sample sizes: 705 U.S.-born and 795 foreign-born respondents, totaling 1,500. Page 20 breaks down cellphone and landline interviews by strata, with cellphone interviews totaling 1,051 and landline interviews totaling 449. Since the foreign-born group is 795 respondents and cellphone interviews are 1,051, the cellphone group is larger. The key is to compare the total number of cellphone respondents (1,051) with the foreign-born subgroup (795), which requires cross-referencing data from methodology pages. The most relevant pages are 19 and 20, which contain the sample breakdowns and strata details."
+  }
+]
