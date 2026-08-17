@@ -100,12 +100,15 @@ class RetrieverAgent(ConversableAgent):
 
         self.use_maxsim_scores = getattr(args, "use_maxsim_scores", False)
         self.force_top5_maxsim = getattr(args, "force_top5_maxsim", False)
+        self.budget_replace = getattr(args, "maxsim_budget_replace", False)
         self.retrieval_temperature = getattr(args, "retrieval_temperature", 0.6)
         self.embeddings_dir = getattr(args, "embeddings_dir", "data/MMLongBench/embeddings")
 
         if self.use_maxsim_scores:
             from utils.remote_embedding_client import RemoteColQwenClient
-            self.colqwen = RemoteColQwenClient("http://10.8.21.255:8001", timeout=60)
+            self.colqwen = RemoteColQwenClient(
+                getattr(args, "colqwen_url", "http://127.0.0.1:8001"), timeout=60
+            )
 
         self.register_reply(trigger=[Agent, None], reply_func=custom_generate_reply, position=0)
 
@@ -124,6 +127,7 @@ def custom_generate_reply(agent, messages, sender, config):
 
     use_scored = getattr(agent, "use_maxsim_scores", False)
     force_top5 = getattr(agent, "force_top5_maxsim", False)
+    budget_replace = getattr(agent, "budget_replace", False)
     retrieval_temp = getattr(agent, "retrieval_temperature", 0.6)
     embeddings_dir = getattr(agent, "embeddings_dir", "data/MMLongBench/embeddings")
     top30_pages = None
@@ -195,6 +199,30 @@ def custom_generate_reply(agent, messages, sender, config):
         for p in maxsim_top5:
             if p not in existing:
                 relevant_pages.append(p)
+
+    # --- Fixed-budget MaxSim replacement (R2-3 control) ---
+    # Budget is the LLM's own selection size. Build the union of the LLM
+    # selection and the ColQwen top-MaxSim candidates, then keep exactly
+    # `budget` pages: the highest-MaxSim ones, with LLM-selected pages kept
+    # on score ties. This replaces lower-ranked selected pages with top-MaxSim
+    # pages while keeping the page VOLUME identical to the baseline, so the
+    # comparison against the append-based VGDA-force isolates retrieval
+    # quality from context-volume effects. (Reviewer 2, major point 3.)
+    if budget_replace and scores and top30_pages:
+        budget = len(relevant_pages)
+        seen = set()
+        union = []
+        for p in relevant_pages:
+            if p not in seen:
+                seen.add(p)
+                union.append(p)
+        for p in sorted(top30_pages, key=lambda x: scores.get(x, 0.0), reverse=True):
+            if p not in seen:
+                seen.add(p)
+                union.append(p)
+        keyed = [(scores.get(p, float("-inf")), p in set(relevant_pages), p) for p in union]
+        keyed.sort(key=lambda x: (-x[0], -int(x[1])))
+        relevant_pages = [p for _, _, p in keyed][: max(budget, 0)]
 
     result = {
         "doc_id": doc_id,

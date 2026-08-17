@@ -1,0 +1,10 @@
+{
+  "n": 198,
+  "seed": 42,
+  "strata": {
+    "(False, 'easy')": 714,
+    "(False, 'hard')": 137,
+    "(True, 'easy')": 195,
+    "(True, 'hard')": 26
+  }
+}

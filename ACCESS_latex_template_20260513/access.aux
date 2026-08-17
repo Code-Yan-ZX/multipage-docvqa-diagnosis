@@ -1,0 +1,173 @@
+\relax 
+\citation{simpledoc2025}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
+\newlabel{sec:introduction}{{I}{1}{}{section.1}{}}
+\citation{mmlongbench2024}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview of the SimpleDoc pipeline and our four-dimensional diagnostic framework. The pipeline (top row) flows left to right through five stages---ColQwen embedding \emph  {Retrieval}, per-page \emph  {Summaries}, LLM \emph  {Selection} (the sole stochastic stage, marked ``T''), VLM \emph  {QA}, and the final \emph  {Answer}---fed by the stacked-document input. Beneath the first four stages, four diagnostic probes target each measurable junction: \emph  {Decompose} (two-stage retrieval decomposition), \emph  {VGDA} (score-injection intervention), \emph  {Ans/NA} (answerable-versus-NA output decomposition), and \emph  {Audit} (per-stage stochasticity audit).}}{2}{}\protected@file@percent }
+\newlabel{fig:pipeline}{{1}{2}{}{figure.1}{}}
+\citation{docvqa2020,infographicvqa}
+\citation{donut2022}
+\citation{layoutlmv3_2022}
+\citation{slidevqa2023}
+\citation{mmlongbench2024}
+\citation{longdocurl2024}
+\citation{dude2023}
+\citation{papertabfetatab2024}
+\citation{m3docrag2025}
+\citation{spotit2025}
+\citation{simpledoc2025}
+\citation{rag2020}
+\citation{ragsurvey2024,agenticrag2025}
+\citation{colpali2024}
+\citation{colbert2020}
+\citation{lightcolpali2025}
+\citation{visrag2025}
+\citation{vdocrag2025}
+\citation{simpledoc2025}
+\citation{monot5_2020}
+\citation{llava2023,blip2_2023,internvl2024,gpt4_2023}
+\citation{vqacounterfactual}
+\citation{vqaexplain2022}
+\citation{causalnlp2020}
+\citation{causalityllm2024}
+\citation{selectivevqa2023,selectivevqa2024}
+\citation{kadavath2022}
+\citation{pope2023}
+\citation{unkvqa2024}
+\citation{recoverr2024}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Multi-Page Document VQA}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Retrieval-Augmented Generation and Visual Document Retrieval}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Model Diagnosis and Controlled Intervention}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Answerability Detection and LLM-as-Judge Evaluation}{3}{}\protected@file@percent }
+\citation{judgebench2025b}
+\citation{ratingroulette2025}
+\citation{judgebench2025}
+\citation{qwen25vl2025}
+\citation{qwen3vl2025}
+\citation{deepseekv3}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Materials and Methods}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}SimpleDoc Pipeline Recap}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Two-Stage Retrieval Decomposition}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}VGDA: Visual Grounding Diagnostic Augmentation}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Answerability Decomposition and NA Cost}{4}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Pipeline stochasticity audit. LLM page selection is the sole stochastic source.}}{5}{}\protected@file@percent }
+\newlabel{tab:stochasticity}{{1}{5}{}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Evaluation Reliability Audit}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Experimental Setup}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Datasets and Metrics}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Model Stack and Configurations}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Compared Configurations}{5}{}\protected@file@percent }
+\newlabel{sec:configs}{{\mbox  {IV-C}}{5}{}{subsection.4.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Model stack and per-stage temperature settings.}}{5}{}\protected@file@percent }
+\newlabel{tab:modelstack}{{2}{5}{}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Results and Analysis}{5}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Main results on MMLongBench (all $T{=}0$ deterministic). Bold marks the best value per column; counts are given in parentheses.}}{6}{}\protected@file@percent }
+\newlabel{tab:main}{{3}{6}{}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Main Results}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {V-A}0a}GT Pages reveals VLM QA as the absolute ceiling.}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {V-A}0b}SimpleDoc+ vs.\ GT Pages shows limited retrieval headroom on MMLongBench.}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {V-A}0c}VGDA provides diagnostic evidence.}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {V-A}0d}NA degrades monotonically with intervention strength.}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Two-Stage Retrieval Decomposition}{6}{}\protected@file@percent }
+\newlabel{sec:twostage}{{\mbox  {V-B}}{6}{}{subsection.5.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces GT page MaxSim rank distribution (122 retrieval-induced samples with GT in top-30).}}{6}{}\protected@file@percent }
+\newlabel{tab:maxsim}{{4}{6}{}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces GT page selection hit rate (122-sample retrieval-induced subset).}}{6}{}\protected@file@percent }
+\newlabel{tab:vgdahit}{{5}{6}{}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}VGDA Diagnostic Intervention Analysis}{6}{}\protected@file@percent }
+\newlabel{sec:vgda}{{\mbox  {V-C}}{6}{}{subsection.5.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Two-stage retrieval decomposition (122-sample retrieval-induced subset). Embedding recall is largely solved---96.8\% Recall@30 with 60.7\% of GT pages at rank-1---but LLM page selection saturates at an 84.4\% hit rate, the residual ceiling that improved selection cannot meaningfully exceed. The bottleneck lives in selection, not in ColQwen recall (Tables~\ref {tab:maxsim} and~\ref {tab:vgdahit}).}}{7}{}\protected@file@percent }
+\newlabel{fig:retrieval_decomp}{{2}{7}{}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces The two faces of the VGDA diagnostic probe. Left: the page-selection hit rate rises from 84.4\% (baseline) to 86.1\% with MaxSim score injection and to 94.3\% under force top-5---the gain is almost entirely force-driven, so prompt-level score injection is nearly inert. Right: this selection improvement does not lift overall accuracy; decomposing the effect exposes a cancellation---the $+1.64$\,pp answerable gain (green) is offset by a $-5.43$\,pp NA loss (red), netting only $+0.19$\,pp overall. The cancellation---not the hit-rate gain---is the diagnostic finding (Tables~\ref {tab:vgdahit} and \ref {tab:decomp}).}}{7}{}\protected@file@percent }
+\newlabel{fig:vgda}{{3}{7}{}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Decomposed differences between configurations (full $T{=}0$ runs, 1073 samples).}}{7}{}\protected@file@percent }
+\newlabel{tab:decomp}{{6}{7}{}{table.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces GT Pages accuracy by evidence page count (answerable only).}}{8}{}\protected@file@percent }
+\newlabel{tab:multipage}{{7}{8}{}{table.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Multi-page capability collapse (GT Pages, answerable-only, $T{=}0$). Both 8B (blue) and 27B (purple) answerable accuracy degrade as the number of evidence pages fed to the VLM increases (1$\rightarrow $5+); larger scale mitigates but does not prevent the collapse (8B: 67.8\% $\rightarrow $ 33.3\%; 27B: 78.2\% $\rightarrow $ 45.1\% at 5+ pages). Values match Table~\ref {tab:multipage}; sample sizes are given in that table.}}{8}{}\protected@file@percent }
+\newlabel{fig:multipage}{{4}{8}{}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Multi-Page VLM Capability Ceiling}{8}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces NA accuracy vs.\ pages fed to the VLM (NA subset, 221 samples).}}{8}{}\protected@file@percent }
+\newlabel{tab:nacost}{{8}{8}{}{table.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces The hidden retrieval--answerability trade-off. As more pages are fed to the VLM across configurations, answerable accuracy rises (green) while NA accuracy falls (red). NA accuracy declines monotonically---99.1\% ($\sim $0 pages) $\rightarrow $ 70.1\% ($\sim $3) $\rightarrow $ 68.3\% ($\sim $3.5) $\rightarrow $ 64.7\% ($\sim $6.5)---as the model increasingly over-answers rather than correctly abstaining, even as answerable accuracy edges up. This opposite-sloping coupling is the trade-off that aggregate accuracy masks. Values match Table~\ref {tab:nacost}.}}{8}{}\protected@file@percent }
+\newlabel{fig:nacost}{{5}{8}{}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}NA Cost: The Hidden Retrieval-Answerability Trade-off}{8}{}\protected@file@percent }
+\newlabel{sec:na_cost}{{\mbox  {V-E}}{8}{}{subsection.5.5}{}}
+\citation{lostinthemiddle2024}
+\citation{visualhaystacks2024}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces SimpleDoc+ error decomposition on MMLongBench (430 errors, $T{=}0.6$). Classes are mutually exclusive and exhaustive, computed directly from the evaluation labels and the GT~Pages~8B (v2) per-sample overlap. The not-answerable false-negative class is detected by matching abstention phrases in \texttt  {predicted\_answer} (``not answerable'', ``does not contain'', ``cannot''); hallucination versus near-miss within the VLM-failure pool is not separated, as it requires per-sample semantic judgement we do not automate.}}{9}{}\protected@file@percent }
+\newlabel{tab:errors}{{9}{9}{}{table.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Cross-run consistency analysis (1072 shared samples).}}{9}{}\protected@file@percent }
+\newlabel{tab:reliability}{{10}{9}{}{table.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Error Type Decomposition}{9}{}\protected@file@percent }
+\newlabel{sec:errors}{{\mbox  {V-F}}{9}{}{subsection.5.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-G}}Evaluation Reliability}{9}{}\protected@file@percent }
+\newlabel{sec:eval_reliability}{{\mbox  {V-G}}{9}{}{subsection.5.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces SimpleDoc+ $T{=}0$ cross-dataset results.}}{9}{}\protected@file@percent }
+\newlabel{tab:crossdataset}{{11}{9}{}{table.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-H}}Cross-Dataset Validation}{9}{}\protected@file@percent }
+\newlabel{sec:crossdataset}{{\mbox  {V-H}}{9}{}{subsection.5.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}The Interlocking Logic of Four Findings}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Implications for Method Design}{9}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces SimpleDoc+ error decomposition on MMLongBench (430 errors, $T{=}0.6$). VLM QA failures dominate at 46.0\% (answerable errors shared with the GT upper bound), retrieval-induced errors account for 26.0\% (where page selection was the binding constraint), and NA-related errors---not-answerable misses plus false abstentions---make up the remaining 27.9\%. NA-related and retrieval-induced errors together (53.9\%) are the addressable share beyond raw VLM QA capability (Table~\ref {tab:errors}).}}{10}{}\protected@file@percent }
+\newlabel{fig:errors}{{6}{10}{}{figure.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Evaluation reliability audit. Top: the four-stage pipeline, with LLM page selection at $T{=}0.6$ (red outline) as the sole stochastic source; all other stages are deterministic. Bottom: cross-run consistency degrades sharply---0\% identical page selections, 14.2\% identical final answers, and 15.5\% correctness flips across two runs (Tables~\ref {tab:reliability} and \ref {tab:stochasticity}).}}{10}{}\protected@file@percent }
+\newlabel{fig:reliability}{{7}{10}{}{figure.7}{}}
+\citation{m3docrag2025}
+\citation{visrag2025}
+\citation{vdocrag2025}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces The dataset-conditional bottleneck location---the paper's central thesis. The answerable retrieval gap (GT~Pages~8B $-$ SimpleDoc+, green) on the multi-page-heavy LongDocURL grows steeply with evidence page count, reaching $+25.4$\,pp at 4 pages, far exceeding the near-flat $\sim $5\,pp gap on MMLongBench. Where retrieval headroom bites is thus a regime property of the corpus, not a universal shift from retrieval to VLM QA: on low-page-count corpora the lever is largely exhausted (the VGDA cancellation), while on multi-page-heavy corpora retrieval re-emerges as the binding constraint.}}{11}{}\protected@file@percent }
+\newlabel{fig:dataset_conditional}{{8}{11}{}{figure.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-C}}Limitations and Future Work}{11}{}\protected@file@percent }
+\bibstyle{IEEEtran}
+\bibdata{paper}
+\bibcite{simpledoc2025}{1}
+\bibcite{mmlongbench2024}{2}
+\bibcite{docvqa2020}{3}
+\bibcite{infographicvqa}{4}
+\bibcite{donut2022}{5}
+\bibcite{layoutlmv3_2022}{6}
+\bibcite{slidevqa2023}{7}
+\bibcite{longdocurl2024}{8}
+\bibcite{dude2023}{9}
+\bibcite{papertabfetatab2024}{10}
+\bibcite{m3docrag2025}{11}
+\bibcite{spotit2025}{12}
+\bibcite{rag2020}{13}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusions}{12}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{REFERENCES}{12}{}\protected@file@percent }
+\bibcite{ragsurvey2024}{14}
+\bibcite{agenticrag2025}{15}
+\bibcite{colpali2024}{16}
+\bibcite{colbert2020}{17}
+\bibcite{lightcolpali2025}{18}
+\bibcite{visrag2025}{19}
+\bibcite{vdocrag2025}{20}
+\bibcite{monot5_2020}{21}
+\bibcite{llava2023}{22}
+\bibcite{blip2_2023}{23}
+\bibcite{internvl2024}{24}
+\bibcite{gpt4_2023}{25}
+\bibcite{vqacounterfactual}{26}
+\bibcite{vqaexplain2022}{27}
+\bibcite{causalnlp2020}{28}
+\bibcite{causalityllm2024}{29}
+\bibcite{selectivevqa2023}{30}
+\bibcite{selectivevqa2024}{31}
+\bibcite{kadavath2022}{32}
+\bibcite{pope2023}{33}
+\bibcite{unkvqa2024}{34}
+\bibcite{recoverr2024}{35}
+\bibcite{judgebench2025b}{36}
+\bibcite{ratingroulette2025}{37}
+\bibcite{judgebench2025}{38}
+\bibcite{qwen25vl2025}{39}
+\bibcite{qwen3vl2025}{40}
+\bibcite{deepseekv3}{41}
+\bibcite{lostinthemiddle2024}{42}
+\bibcite{visualhaystacks2024}{43}
+\@writefile{toc}{\contentsline {subsection}{Zhengxing Yan}{13}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{Jianpeng Hu}{13}{}\protected@file@percent }
+\gdef \@abspage@last{14}

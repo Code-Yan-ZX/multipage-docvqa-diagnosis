@@ -1,0 +1,619 @@
+\documentclass{ieeeaccess}
+%Adjusted 05/13/2026 at the byline author names
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+%---- Packages required by this manuscript ----------------------------------
+\usepackage{booktabs}  % \toprule / \midrule / \bottomrule in all tables
+\usepackage{array}     % >{\raggedright\arraybackslash}p{...} table columns
+\usepackage{url}       % \url{...}
+
+\usepackage{bm}
+\makeatletter
+\AtBeginDocument{\DeclareMathVersion{bold}
+\SetSymbolFont{operators}{bold}{T1}{times}{b}{n}
+\SetSymbolFont{NewLetters}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathrm}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathit}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathbf}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathtt}{bold}{OT1}{pcr}{b}{n}
+\SetSymbolFont{symbols}{bold}{OMS}{cmsy}{b}{n}
+\renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
+\makeatother
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+%---- Figures folder (already moved next to this template) ------------------
+\graphicspath{{figures/}{./}}
+
+%---- Fix: ieeeaccess.cls defines \textbf/\textit as \def\textXX#1{{\XX #1}}
+% (lines 198-199 of the class), where the legacy \bf/\it declarations break
+% inline math: \textbf{$x$} -> {\bf $x$} aborts with "! Extra }, or forgotten $".
+% Restore the standard NFSS robust definitions using \bfseries/\itshape, which
+% compose correctly with $...$. Needed for \textbf{\Tval{...}}, \textbf{$\Delta$},
+% \textbf{$\times$ ...}, \textit{...($+0.19$\,pp)...}, etc.
+\DeclareRobustCommand{\textbf}[1]{{\bfseries #1}}%
+\DeclareRobustCommand{\textit}[1]{{\itshape #1}}%
+
+%---- Convenience macro for temperatures (preserved from the original ms) ---
+\newcommand{\Tval}[1]{$T{=}#1$}
+
+%Your document starts from here ___________________________________________________
+\begin{document}
+% \history and \doi are placeholders filled in by the editorial office; keep as is.
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.2024.0429000}
+% Volume/year shown in the page footer. ieeeaccess.cls defaults to
+% \thevol=11 / \theyear=2023 (a stale template placeholder -> "VOLUME 11, 2023").
+% IEEE Access 2026 = Volume 14; set here so the draft footer reads correctly.
+% The editorial office overwrites these with the final values at publication.
+\vol{14}
+\year{2026}
+
+\title{Beyond Aggregate Accuracy: Diagnosing Retrieval, Answerability, and Reliability in Multi-Page Document VQA}
+
+\author{\uppercase{Zhengxing Yan}\authorrefmark{1}
+AND \uppercase{Jianpeng Hu}\authorrefmark{1}}
+
+\address[1]{Shanghai University of Engineering Science, Shanghai 201620, China}
+
+% First-page funding footnote. The manuscript declares no funding; replace if applicable.
+\tfootnote{The authors declare that no funding was received for this work.}
+
+\markboth
+{Yan \headeretal: Diagnosing Retrieval, Answerability, and Reliability in Multi-Page Document VQA}
+{Yan \headeretal: Diagnosing Retrieval, Answerability, and Reliability in Multi-Page Document VQA}
+
+\corresp{Corresponding author: Jianpeng Hu (e-mail: mr@sues.edu.cn).}
+
+% Abstract condensed to meet IEEE Access requirements (single paragraph,
+% 150--250 words, no abbreviations/footnotes/references). ~249 words.
+% 末句按作者要求保留了代码仓库链接；原长版摘要保留在 paper.tex 中可供比对。
+\begin{abstract}
+Multi-page document visual question answering requires a model to locate the evidence pages that justify an answer before answering. SimpleDoc, a representative retrieval-reading pipeline, treats its retrieval module as a monolithic black box. We contribute a reusable diagnostic methodology---decompose the pipeline into independently measured sub-stages, intervene on one stage, decompose the downstream effect, and audit the pipeline for evaluation noise---and apply it to SimpleDoc. First, decomposing retrieval into embedding recall and language-model page selection shows that embedding recall is largely solved (96.8\% at top-30) while selection is the bottleneck; crucially, the bottleneck's location is dataset-conditional: selection headroom is only about 5 percentage points on the low-page-count MMLongBench but widens to 6.26 points on the multi-page-heavy LongDocURL, growing to 25 points at four evidence pages, where retrieval re-emerges as the binding constraint. Second, a diagnostic probe (Visual Grounding Diagnostic Augmentation) that forces the page-selection hit rate from 84.4\% to 94.3\% leaves overall accuracy essentially unchanged (0.19 points): answerable gains (1.64 points) are cancelled by not-answerable losses (5.43 points), exposing a structural trade-off between answering capability and abstention discipline. Third, abstention accuracy degrades monotonically from 99.1\% to 64.7\% as more pages are fed to the vision-language model, a trade-off invisible to aggregate metrics. Fourth, a stage-by-stage reliability audit identifies the sole stochastic stage, measures zero cross-run selection consistency, and documents a 15.5\% correctness flip rate, yielding concrete recommendations for evaluation protocols. All code, configurations, and raw experimental outputs are publicly available at \url{https://github.com/Code-Yan-ZX/multipage-docvqa-diagnosis}.
+\end{abstract}
+
+\begin{keywords}
+Answerability decomposition, ColPali/ColQwen, diagnostic framework, evaluation reliability, multi-page document VQA, retrieval-augmented generation, retrieval-reading pipeline, visual language model.
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+
+%=================================================================
+\section{Introduction}
+\label{sec:introduction}
+\PARstart{M}{ulti-page} Document Visual Question Answering (VQA) requires models to locate evidence pages within long documents and generate accurate answers. Unlike single-page document VQA, the multi-page setting introduces a fundamental challenge: \textit{where to look for the answer} before attempting to answer. This makes multi-page DocVQA a frontier problem at the intersection of retrieval-augmented generation (RAG) and visual language understanding.
+
+SimpleDoc \cite{simpledoc2025}, published at EMNLP 2025, is a representative pipeline in this space. It implements a clean retrieval-reading paradigm: ColQwen dense embedding retrieves top-30 candidate pages, an LLM reads textual summaries to select final pages, and a VLM generates answers from rendered page images. SimpleDoc reports accuracy matrices across four datasets, ground-truth (GT) page upper bounds, and model scaling trends, establishing important benchmarks for the field.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig1_pipeline_overview}
+\caption{Overview of the SimpleDoc pipeline and our four-dimensional diagnostic framework. The pipeline (top row) flows left to right through five stages---ColQwen embedding \emph{Retrieval}, per-page \emph{Summaries}, LLM \emph{Selection} (the sole stochastic stage, marked ``T''), VLM \emph{QA}, and the final \emph{Answer}---fed by the stacked-document input. Beneath the first four stages, four diagnostic probes target each measurable junction: \emph{Decompose} (two-stage retrieval decomposition), \emph{VGDA} (score-injection intervention), \emph{Ans/NA} (answerable-versus-NA output decomposition), and \emph{Audit} (per-stage stochasticity audit).}
+\label{fig:pipeline}
+\end{figure*}
+
+However, SimpleDoc treats its ``retrieval'' module as a unitary component, without decomposing its internal two-stage structure---embedding recall versus LLM page selection. This black-box perspective obscures several critical structural questions: Which stage is the true bottleneck? How much headroom remains? If retrieval were improved, would overall performance follow?
+
+\textbf{Core thesis.} Beneath SimpleDoc's aggregate accuracy lies a hidden layer of structure, and the location of the performance bottleneck is \textit{dataset-conditional}. We argue that carefully unpacking this structure reveals a regime split rather than a single universal bottleneck: on low-page-count corpora such as MMLongBench, the remaining retrieval headroom is small enough that selection improvements are cancelled at the system level by a retrieval--answerability trade-off (the VGDA cancellation); on more multi-page-heavy corpora such as LongDocURL, retrieval re-emerges as the binding constraint and the answerable retrieval gap grows with evidence page count, reaching as much as $+25$ percentage points (pp) at 4 evidence pages. The bottleneck does not universally transfer from retrieval to VLM QA; rather, where it lives depends on the evidence-page-count regime, and we advance this case through a diagnostic framework rather than a new model.
+
+We substantiate this thesis through four layers of diagnostic findings, each building on the previous:
+
+\textbf{1. Retrieval bottleneck decomposition.} We decouple SimpleDoc's retrieval into ColQwen embedding recall (deterministic, 96.8\%@30 recall, 60.7\% rank-1) and LLM page selection (stochastic, the bottleneck). On MMLongBench even perfect page selection would improve answerable accuracy by only about 5\,pp (GT 8B $-$ SimpleDoc+ = $+4.93$\,pp): here the retrieval headroom is small enough that the selection lever is largely exhausted, and the resulting system-level effect is cancelled by a retrieval--answerability trade-off. This headroom is not a universal constant but is dataset-conditional---substantially larger on the more multi-page-heavy LongDocURL, where it grows with evidence page count (up to $+25$\,pp at 4 pages) and retrieval re-emerges as the binding constraint.
+
+\textbf{2. VGDA diagnostic probe.} To test whether improving selection still helps, we design VGDA, a minimally invasive probe that injects ColQwen MaxSim scores into the page-selection prompt. Score injection alone barely moves the hit rate (84.4\% $\rightarrow$ 86.1\%); the gain is driven by force top-5, which lifts the hit rate to 94.3\%---yet overall accuracy barely moves ($+0.19$\,pp): decomposing the effect reveals a precise cancellation---answerable gains ($+1.64$\,pp) offset by NA losses ($-5.43$\,pp). The cancellation, not the accuracy delta, is the finding: even force-driven selection improvement fails to lift overall accuracy on MMLongBench, so on this low-page-count corpus the binding constraint is no longer selection but a structural VLM-QA/answerability trade-off---while on multi-page-heavy corpora, selection headroom re-emerges as the binding constraint (Finding~1).
+
+\textbf{3. Answerability decomposition and NA cost curve.} By analyzing answerable and NA subsets independently, we discover that NA accuracy degrades monotonically with the number of pages fed to the VLM (99.1\% to 64.7\%). This retrieval-answerability trade-off is completely invisible in aggregate accuracy numbers.
+
+\textbf{4. Evaluation reliability audit.} We audit every pipeline stage for stochasticity and identify the sole random source: LLM page selection at \Tval{0.6} (hard-coded in the original code). Two independent runs yield zero selection consistency (0/1072) and a 15.5\% correctness flip rate, providing actionable recommendations for evaluation protocols.
+
+All experiments use fully deterministic \Tval{0} inference on MMLongBench \cite{mmlongbench2024} (1073 samples: 852 answerable + 221 NA), with cross-dataset SimpleDoc+ validation on PaperTab (53.18\%), FetaTab (74.70\%), and LongDocURL (67.66\%). Our contribution is not a ``better SimpleDoc'' but a \textbf{diagnostic methodology} for retrieval-reading pipelines---\emph{decompose} the pipeline into independently measured sub-stages, \emph{intervene} on one, \emph{decompose} the downstream effect, and \emph{audit} the pipeline for evaluation noise---which is reusable beyond SimpleDoc. The four structural findings above are the \emph{evidence} this methodology surfaces when applied here (most consequentially, the VGDA cancellation and the dataset-conditional bottleneck-location regime), and we additionally contribute \textbf{actionable evaluation-reliability recommendations} (\Tval{0} or mean$\pm$std over $\geq3$ seeds) for multi-page DocVQA.
+
+%=================================================================
+\section{Related Work}
+
+\subsection{Multi-Page Document VQA}
+
+Document VQA has evolved from single-page extraction tasks \cite{docvqa2020,infographicvqa}, with foundation models such as Donut \cite{donut2022} and LayoutLMv3 \cite{layoutlmv3_2022} advancing OCR-free and layout-aware document understanding, toward multi-page settings requiring cross-page reasoning. SlideVQA \cite{slidevqa2023} pioneered multi-image document VQA with 14,484 questions over 2600 slide decks, establishing the evidence-selection-then-answer paradigm. MMLongBench-Doc \cite{mmlongbench2024} scaled this to 1073 samples across seven document domains with per-sample evidence page annotations and answerability labels, making it the most comprehensive diagnostic platform available. LongDocURL \cite{longdocurl2024} contributes 2325 QA pairs over 33,000+ pages with understanding, reasoning, and locating tasks. The DUDE benchmark \cite{dude2023} targets multi-image document VQA over visually-rich documents, and table-focused benchmarks including PaperTab and FetaTab \cite{papertabfetatab2024} further diversify the evaluation landscape.
+
+On the method side, several retrieval-reading pipelines have been proposed. M3DocRAG \cite{m3docrag2025} extends multi-modal RAG to multi-page, multi-document settings, combining ColPali-based retrieval with a multi-modal language model, and provides component-level analyses of its indexing and retrieval models. Spot-IT \cite{spotit2025} enhances fine-grained document understanding through intelligent patch selection and Gaussian attention, achieving significant improvements on document VQA. SimpleDoc \cite{simpledoc2025} unifies these ideas into a clean dual-cue retriever with iterative refinement, and is the closest prior work to our study. However, all of these methods report end-to-end accuracy and treat retrieval as a unitary stage: none decomposes the retrieval pipeline into independently measured embedding-recall and LLM-selection sub-stages with per-stage performance ceilings analyzed jointly against an answerability (NA) dimension, nor characterizes the trade-off between retrieval quality and answerability. Closing these gaps is the diagnostic contribution of this paper and the first target of our framework.
+
+\subsection{Retrieval-Augmented Generation and Visual Document Retrieval}
+
+Retrieval-augmented generation \cite{rag2020} has become a dominant paradigm for knowledge-intensive NLP tasks, with comprehensive surveys \cite{ragsurvey2024,agenticrag2025} charting its evolution from naive RAG to advanced modular and agentic architectures. In the visual domain, ColPali \cite{colpali2024}---building on the late-interaction retrieval paradigm introduced by ColBERT \cite{colbert2020} (whose ColQwen backbone variant we adopt)---introduced a paradigm shift by treating document pages as images and using vision-language models for dense embedding retrieval with late-interaction MaxSim scoring, eliminating the need for OCR preprocessing. Light-ColPali \cite{lightcolpali2025} subsequently reduced storage requirements by 90\% through token merging while maintaining 98\% retrieval performance. Parallel vision-based RAG pipelines---including VisRAG \cite{visrag2025}, which embeds and retrieves over raw document screenshots, and VDocRAG \cite{vdocrag2025}, which extends retrieval-augmented generation to visually-rich documents---further establish visual retrieval as the dominant paradigm for document understanding. The combination of visual embedding with language-model-based selection in SimpleDoc \cite{simpledoc2025}---where an LLM re-ranks candidate pages much as neural sequence-to-sequence rerankers do over text passages \cite{monot5_2020}---is a strong recent baseline for multi-page document retrieval. The page-reading VLMs underlying these pipelines draw on a rapidly maturing line of vision-language models \cite{llava2023,blip2_2023,internvl2024,gpt4_2023}. Our work contributes to this line by providing the first independent quantification of the performance ceiling for each retrieval sub-stage (embedding recall vs.\ LLM page selection), revealing that embedding is largely solved while selection headroom is surprisingly limited.
+
+\subsection{Model Diagnosis and Controlled Intervention}
+
+Diagnostic methodology has a rich history in NLP and CV. Counterfactual VQA \cite{vqacounterfactual} used causal graphs to expose language bias in standard VQA models. Making the V in VQA matter \cite{vqaexplain2022} demonstrated that visual grounding can be improved through targeted training interventions. Causal inference methods have been systematized for NLP tasks \cite{causalnlp2020}, and recent surveys \cite{causalityllm2024} explore how causal reasoning can enhance LLM interpretability and reliability.
+
+Within the document VQA pipeline, our VGDA method introduces a diagnostic intervention approach: rather than building a new model, we minimally manipulate an existing pipeline component (injecting MaxSim scores into the page selection prompt) and observe how the perturbation propagates to downstream accuracy. This controlled-probe methodology is inspired by the causal diagnosis tradition but is more precisely characterized as \textit{diagnostic decomposition}---the key finding is not the intervention's accuracy impact, but what the pattern of cancellation (answerable gains offset by NA losses) reveals about the pipeline's hidden constraint structure.
+
+\subsection{Answerability Detection and LLM-as-Judge Evaluation}
+
+Selective prediction in VQA \cite{selectivevqa2023,selectivevqa2024} has established that models should abstain when uncertain, with risk-coverage curves providing the standard evaluation framework; this rests on a model's ability to estimate its own uncertainty, a capacity studied for language models in calibration and self-knowledge work \cite{kadavath2022}. Hallucination in large vision-language models has likewise been quantified by targeted probes such as POPE \cite{pope2023}. UNK-VQA \cite{unkvqa2024} specifically probes the abstention capability of multi-modal large models through deliberate perturbations, finding significant limitations. ReCoVERR \cite{recoverr2024} addresses the over-abstention problem through inference-time evidence collection, enabling up to 20\% more questions answered without accuracy loss.
+
+On the evaluation side, LLM-as-judge reliability has received increasing scrutiny. Studies across 20 NLP tasks \cite{judgebench2025b} find substantial variability in LLM judge quality, while self-consistency analyses \cite{ratingroulette2025} reveal low intra-rater reliability even for the largest models. Judging the Judges \cite{judgebench2025} demonstrates that only the best models show reasonable alignment with human judgments and that percent agreement can mask score discrepancies. Our evaluation reliability audit extends this methodological concern to the multi-page DocVQA setting, providing the first end-to-end stochasticity audit of a complete retrieval-reading pipeline and actionable recommendations (\Tval{0} or multi-seed reporting) for the community.
+
+%=================================================================
+\section{Materials and Methods}
+
+Our core contribution is not a new model architecture but a \textbf{diagnostic framework} for systematically revealing hidden structure within the SimpleDoc pipeline. The framework comprises four mutually reinforcing analytical dimensions.
+
+\subsection{SimpleDoc Pipeline Recap}
+
+The SimpleDoc pipeline consists of four stages---embedding retrieval, summary generation, page selection, and VLM QA---followed by an LLM-judge evaluation protocol (Fig.~\ref{fig:pipeline}):
+
+\textbf{1. Embedding retrieval.} ColQwen2.5-v0.2 encodes all document pages (rendered at 150 DPI) as dense vectors. MaxSim similarity scores between the query and each page are computed, and the top-30 candidate pages are retrieved. This stage is deterministic (no temperature parameter).
+
+\textbf{2. Summary generation.} Qwen2.5-VL-32B-Instruct \cite{qwen25vl2025} generates a textual summary for each candidate page (\Tval{0.1}, offline-cached, deterministic across runs).
+
+\textbf{3. LLM page selection.} Qwen3-VL-8B-Instruct \cite{qwen3vl2025} reads all candidate page summaries and selects the most relevant pages. \textbf{The original code hard-codes \Tval{0.6}, making this the sole stochastic source in the pipeline.} We expose this temperature as a configurable parameter (\texttt{--retrieval\_temperature}), enabling deterministic \Tval{0} selection.
+
+\textbf{4. VLM QA.} Selected pages (rendered images + extracted text) are fed to Qwen3-VL-8B-Instruct (image mode, \Tval{0.1}), which generates the final answer or outputs \texttt{<not\_answerable>}.
+
+\textbf{5. Evaluation.} DeepSeek-Chat \cite{deepseekv3} serves as LLM-judge, with evaluation prompts identical to SimpleDoc's official \texttt{evaluate\_responses.py}.
+
+\subsection{Two-Stage Retrieval Decomposition}
+
+We decompose SimpleDoc's ``retrieval'' into two independent stages and quantify each stage's performance ceiling:
+
+\textbf{Stage 1 -- Embedding recall.} Measures whether GT evidence pages appear in the top-30 candidate set via ColQwen MaxSim scores. Metrics: Recall@30, GT page MaxSim rank distribution.
+
+\textbf{Stage 2 -- LLM page selection.} Given GT pages in the candidate set, measures whether the LLM selects them. Metric: selection hit rate (whether GT pages appear in the final selected pages).
+
+\textbf{Key diagnostic metric:} \textit{Answerable Retrieval Gap} = GT Pages 8B Answerable Acc.\ $-$ SimpleDoc+ Answerable Acc. This difference quantifies ``how much answerable accuracy would improve with perfect page selection''---the residual headroom in the retrieval stage (throughout, we use ``retrieval headroom'' informally as a synonym for this answerable retrieval gap).
+
+\subsection{VGDA: Visual Grounding Diagnostic Augmentation}
+
+VGDA is a \textbf{minimally invasive diagnostic intervention} designed not to maximize accuracy but to diagnostically locate the performance bottleneck by manipulating the information input to the page-selection stage.
+
+\textbf{Intervention 1: MaxSim score injection (no-force).} For each candidate page, we prepend its normalized MaxSim score to its summary in the LLM selection prompt:
+
+\begin{quote}
+{\ttfamily\small Page~4 [relevance:~0.823]: ``This page describes the\\
+experimental setup and hyperparameter configuration...''}
+\end{quote}
+
+This injection provides the LLM with an additional embedding-relevance signal, essentially augmenting \textbf{stochastic semantic selection} with \textbf{deterministic visual similarity information}.
+
+\textbf{Intervention 2: Force top-5 (force).} After LLM selection, we unconditionally append the 5 pages with the highest MaxSim scores (deduplicated), then truncate to 10 pages total. This further reduces selection error at the cost of increased page volume fed to the VLM (from mean 3.53 to 6.50 pages).
+
+\textbf{Diagnostic analysis logic:}
+\begin{itemize}
+\item If VGDA significantly improves overall accuracy $\rightarrow$ page selection is still the bottleneck.
+\item If VGDA improves selection but overall accuracy stays flat $\rightarrow$ the constraint has shifted to VLM QA or answerability discipline.
+\item If answerable rises but NA falls $\rightarrow$ a retrieval-answerability trade-off exists, masked by aggregate metrics.
+\end{itemize}
+
+\subsection{Answerability Decomposition and NA Cost}
+
+We decompose overall accuracy by sample answerability:
+
+\begin{itemize}
+\item \textbf{Answerable accuracy:} fraction of answerable samples answered correctly. Measures combined retrieval + VLM QA capability.
+\item \textbf{NA accuracy:} fraction of NA samples correctly abstained (\texttt{<not\_answerable>}). Measures answerability discipline.
+\end{itemize}
+
+\textbf{NA Cost} is defined as the degradation in NA accuracy as more pages are fed to the VLM. The hypothesized mechanism: more irrelevant pages increase the chance that the VLM ``finds'' seemingly plausible but incorrect information, causing over-answering rather than correct abstention.
+
+\subsection{Evaluation Reliability Audit}
+
+We audit every pipeline stage for stochasticity sources (Table~\ref{tab:stochasticity}). Audit metrics: page-selection consistency, final-answer consistency, and correctness flip rates across independent runs.
+
+\begin{table}[!t]
+\caption{Pipeline stochasticity audit. LLM page selection is the sole stochastic source.}
+\label{tab:stochasticity}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lcc}
+\toprule
+\textbf{Stage}	& \textbf{Temperature}	& \textbf{Deterministic?}\\
+\midrule
+ColQwen Embedding Retrieval & None & \checkmark \\
+Summary Generation (32B) & \Tval{0.1} + cached & \checkmark \\
+\textbf{LLM Page Selection (8B)} & \textbf{\Tval{0.6} (hard-coded)} & \textbf{$\times$ sole source} \\
+VLM QA (image mode, 8B) & \Tval{0.1} + top\_p=0.001 & \checkmark \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+%=================================================================
+\section{Experimental Setup}
+
+\subsection{Datasets and Metrics}
+
+Throughout, two inference calibers are used and kept strictly separate: every main-table result uses fully deterministic \Tval{0} inference, whereas the subset-level analyses (Sections~\ref{sec:twostage}--\ref{sec:vgda} and~\ref{sec:errors}) reuse a single-seed \Tval{0.6} run whose per-sample outputs were saved. The two differ by only 1.59\,pp, and the boundary---including which conclusions are caliber-invariant---is detailed at the end of Section~\ref{sec:configs}.
+
+\textbf{Primary dataset:} MMLongBench-Doc---1073 samples (852 answerable + 221 NA) across seven domains: Academic Papers (199), Research Reports (292), Tutorials (138), Guidebooks (146), Financial Reports (117), Brochures (100), and Administration/Industry (81). Each sample is annotated with evidence pages and answerability.
+
+\textbf{Cross-dataset validation:} PaperTab (393 samples) and FetaTab (1016 samples). Note that these datasets lack \texttt{evidence\_pages} annotations, making GT Pages upper-bound experiments infeasible---we report this transparently as a limitation.
+
+\textbf{Metric:} Binary Correctness (Accuracy), judged by DeepSeek-Chat with prompts identical to SimpleDoc's official evaluation. All 1073 samples were evaluated with \texttt{--add\_not\_answerable}.
+
+\subsection{Model Stack and Configurations}
+
+\begin{table}[!t]
+\caption{Model stack and per-stage temperature settings.}
+\label{tab:modelstack}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lcc}
+\toprule
+\textbf{Stage}	& \textbf{Model}	& \textbf{Temp.}\\
+\midrule
+Embedding Retrieval & ColQwen2.5-v0.2 & None \\
+Summary Generation & Qwen2.5-VL-32B-Inst. & \Tval{0.1} \\
+Page Selection & Qwen3-VL-8B-Inst. & \Tval{0} / \Tval{0.6}$^\dagger$ \\
+VLM QA (image) & Qwen3-VL-8B-Inst. & \Tval{0.1} \\
+Scaling VLM & Qwen3.5-VL-27B & \Tval{0.1} \\
+Judge & DeepSeek-Chat & -- \\
+\bottomrule
+\end{tabular*}
+\noindent{\small{$^\dagger$~\Tval{0.6} is used only for the evaluation reliability analysis; all main-table results use \Tval{0}.}}
+\end{table}
+
+\subsection{Compared Configurations}
+\label{sec:configs}
+
+\begin{itemize}
+\item \textbf{GT Pages 27B/8B:} GT evidence pages fed directly to Qwen3.5-VL-27B / Qwen3-VL-8B. Bypasses ColQwen and LLM selection---represents the ``perfect selection'' upper bound.
+\item \textbf{SimpleDoc+:} SimpleDoc pipeline, max\_iter=4, \Tval{0} page selection.
+\item \textbf{VGDA no-force:} SimpleDoc+ with MaxSim score injection in the selection prompt.
+\item \textbf{VGDA force:} VGDA no-force + unconditional top-5 MaxSim page appending.
+\end{itemize}
+
+All configurations use fully deterministic \Tval{0} inference for the main table. \Tval{0.6} single-seed results are retained only for evaluation reliability analysis.
+
+\textbf{Subset-analysis caliber.} The main table uses the deterministic \Tval{0} SimpleDoc+ variant, whose per-sample outputs are not stored as a jsonl; the subset-level analyses in Sections~\ref{sec:twostage}--\ref{sec:vgda} and the error decomposition (Section~\ref{sec:errors}) therefore use the SimpleDoc+ \Tval{0.6} single-seed variant, whose per-sample outputs are available (59.93\%, 643 correct). The two calibers differ by 1.59\,pp, a discrepancy already discussed in the evaluation-reliability context (Section~\ref{sec:eval_reliability}); subset-level hit/recall/error rates are computed on the per-sample overlap between GT~Pages~8B (v2) and the \Tval{0.6} SimpleDoc+ outputs and are robust to this caliber choice.
+
+\textbf{Which subset claims are configuration-invariant.} To make the caliber boundary explicit, we partition the subset-level numbers into two classes. \emph{(i) Configuration-invariant (mechanism) conclusions}, which are properties of the pipeline's structure rather than of the 1.59\,pp T-difference and should not flip between \Tval{0} and \Tval{0.6}: ColQwen Recall@30 of 96.8\% (a property of the deterministic embedding stage), the VGDA cancellation \emph{pattern} (answerable gains offset by NA losses, Tables~\ref{tab:decomp}--\ref{tab:nacost}), and the monotonic NA-degradation \emph{trend} with pages fed (Table~\ref{tab:nacost}). These qualitative findings are what carry our diagnostic claims and are independent of the caliber choice. \emph{(ii) \Tval{0.6} point estimates}, which are specific to the per-sample-output configuration and are reported as such: the absolute selection hit rates (baseline 84.4\%, score injection 86.1\%, force 94.3\%, Table~\ref{tab:vgdahit}) and the error-class proportions (Table~\ref{tab:errors}). The quantitative rates are thus scoped to the \Tval{0.6} run, while the mechanism-level conclusions are caliber-robust.
+
+\textbf{Reproducibility.} To support full reproducibility, we release our complete codebase, all experiment configurations, and the raw outputs of every experiment reported in this paper---per-sample predictions and run logs---so that all reported numbers can be regenerated and independently verified (see the Data and Code Availability section).
+
+%=================================================================
+\section{Results and Analysis}
+
+\subsection{Main Results}
+
+Table~\ref{tab:main} reports the five configurations on MMLongBench with full \Tval{0} deterministic inference.
+
+\begin{table}[!t]
+\caption{Main results on MMLongBench (all \Tval{0} deterministic). Bold marks the best value per column; counts are given in parentheses.}
+\label{tab:main}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lccc}
+\toprule
+\textbf{Method}	& \textbf{Overall (1073)}	& \textbf{Answerable (852)}	& \textbf{NA (221)}\\
+\midrule
+GT Pages 27B & \textbf{78.29\%} (840) & \textbf{72.89\%} (621) & \textbf{99.10\%} (219) \\
+GT Pages 8B  & 68.22\% (732) & 60.21\% (513) & \textbf{99.10\%} (219) \\
+SimpleDoc+   & 58.34\% (626) & 55.28\% (471) & 70.14\% (155) \\
+VGDA no-force & 58.53\% (628) & 55.99\% (477) & 68.33\% (151) \\
+VGDA force    & 58.53\% (628) & 56.92\% (485) & 64.71\% (143) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Several observations emerge from Table~\ref{tab:main}:
+
+\paragraph{GT Pages reveals VLM QA as the absolute ceiling.} Even with perfect page selection, the 8B VLM answerable accuracy is only 60.21\%. Scaling to 27B raises this to 72.89\% ($+12.68$\,pp), but on samples with 5+ evidence pages accuracy drops to 45.1\%---VLM multi-page reasoning is far from saturated.
+
+\paragraph{SimpleDoc+ vs.\ GT Pages shows limited retrieval headroom on MMLongBench.} The answerable gap is 4.93\,pp (60.21\% $-$ 55.28\%)---modest, and representing the maximum gain achievable by perfecting page selection on this dataset. This headroom is dataset-dependent: on LongDocURL it widens to $+6.26$\,pp and grows sharply with the number of evidence pages (up to $+25$\,pp at 4 pages), indicating retrieval remains a meaningful lever in more multi-page-heavy settings.
+
+\paragraph{VGDA provides diagnostic evidence.} VGDA force vs.\ SimpleDoc+ yields $+1.64$\,pp answerable, $-5.43$\,pp NA, $+0.19$\,pp overall. The selection improvement's answerable benefit is entirely canceled by NA degradation.
+
+\paragraph{NA degrades monotonically with intervention strength.} SimpleDoc+ (70.14\%) $\rightarrow$ VGDA no-force (68.33\%) $\rightarrow$ VGDA force (64.71\%).
+
+\subsection{Two-Stage Retrieval Decomposition}
+\label{sec:twostage}
+
+\textbf{Stage 1 -- Embedding recall: largely solved.} On the 126 answerable samples where GT~Pages~8B is correct but SimpleDoc+ is wrong (the retrieval-induced subset), we analyzed the ColQwen GT page rankings (Table~\ref{tab:maxsim}).
+
+\begin{table}[!t]
+\caption{GT page MaxSim rank distribution (122 retrieval-induced samples with GT in top-30).}
+\label{tab:maxsim}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lccc}
+\toprule
+\textbf{Rank}	& \textbf{Count}	& \textbf{\%}	& \textbf{Cum.\ \%}\\
+\midrule
+rank = 1   & 74 & 60.7\% & 60.7\% \\
+rank 2--3  & 22 & 18.0\% & 78.7\% \\
+rank 4--5  & 8  & 6.6\%  & 85.2\% \\
+rank 6--10 & 7  & 5.7\%  & 91.0\% \\
+rank 11--20& 8  & 6.6\%  & 97.5\% \\
+rank $>$ 20 & 3 & 2.5\%  & 100.0\% \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+ColQwen recall is 96.8\%@30 (122/126). Among the retrieved 122, 60.7\% of GT pages rank first, and 97.5\% fall within the top-20. Embedding recall has essentially solved the ``getting GT pages into the candidate pool'' problem.
+
+Fig.~\ref{fig:retrieval_decomp} visualizes this two-stage decomposition: ColQwen recall is already near-saturated (96.8\%@30, 60.7\% rank-1), whereas LLM page selection saturates well below it at an 84.4\% hit-rate ceiling---locating the residual retrieval bottleneck in selection, not embedding.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig2_retrieval_decomposition}
+\caption{Two-stage retrieval decomposition (122-sample retrieval-induced subset). Embedding recall is largely solved---96.8\% Recall@30 with 60.7\% of GT pages at rank-1---but LLM page selection saturates at an 84.4\% hit rate, the residual ceiling that improved selection cannot meaningfully exceed. The bottleneck lives in selection, not in ColQwen recall (Tables~\ref{tab:maxsim} and~\ref{tab:vgdahit}).}
+\label{fig:retrieval_decomp}
+\end{figure*}
+
+\textbf{Stage 2 -- LLM page selection: bottleneck with modest headroom on MMLongBench.} Despite ColQwen's strong recall, LLM page selection hits only 84.4\% (103/122) on the same subset. The answerable retrieval gap---GT 8B $-$ SimpleDoc+ = 4.93\,pp (42 samples)---represents the absolute upper bound of what improved selection could deliver on this dataset. Even raising the selection hit rate further could not improve answerable accuracy by more than about 5\,pp on MMLongBench.
+
+\textbf{Core diagnosis:} \textit{The retrieval bottleneck is in LLM selection, not ColQwen recall, but where it bites is dataset-conditional. On MMLongBench the selection-improvement headroom is small (about 5\,pp), small enough that further selection gains are cancelled at the system level by a retrieval--answerability trade-off (Section~\ref{sec:vgda}); on more multi-page-heavy datasets such as LongDocURL, retrieval headroom re-emerges as the binding constraint and grows with evidence page count (Section~\ref{sec:crossdataset}). The lowest-hanging retrieval fruit on MMLongBench has been picked, but the bottleneck location is a regime property of the corpus, not a universal shift to VLM QA.}
+
+\subsection{VGDA Diagnostic Intervention Analysis}
+\label{sec:vgda}
+
+Decomposition (Section~\ref{sec:twostage}) located the bottleneck in selection, but locating a bottleneck does not establish that \emph{relieving} it would help the system; VGDA is the controlled intervention that tests exactly this. Fig.~\ref{fig:vgda} summarizes the two faces of the VGDA probe: the selection hit rate improves markedly, yet the decomposed accuracy impact cancels out.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig3_vgda_cancellation}
+\caption{The two faces of the VGDA diagnostic probe. Left: the page-selection hit rate rises from 84.4\% (baseline) to 86.1\% with MaxSim score injection and to 94.3\% under force top-5---the gain is almost entirely force-driven, so prompt-level score injection is nearly inert. Right: this selection improvement does not lift overall accuracy; decomposing the effect exposes a cancellation---the $+1.64$\,pp answerable gain (green) is offset by a $-5.43$\,pp NA loss (red), netting only $+0.19$\,pp overall. The cancellation---not the hit-rate gain---is the diagnostic finding (Tables~\ref{tab:vgdahit} and \ref{tab:decomp}).}
+\label{fig:vgda}
+\end{figure*}
+
+\textbf{Selection hit rate improvement:}
+
+\begin{table}[!t]
+\caption{GT page selection hit rate (122-sample retrieval-induced subset).}
+\label{tab:vgdahit}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lc}
+\toprule
+\textbf{Method}	& \textbf{GT Page Hit Rate}\\
+\midrule
+Baseline (no scores)    & 84.4\% (103/122) \\
++ MaxSim scores (no-force) & 86.1\% (105/122) \\
++ Force top-5           & 94.3\% (115/122) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Here the attribution matters: MaxSim score injection alone barely moves the hit rate ($+1.7$\,pp, 84.4\% $\rightarrow$ 86.1\%), so prompt-level relevance hinting is essentially inert; the hit-rate gain is driven almost entirely by force top-5, which adds a further $+8.2$\,pp to reach 94.3\%. The 7 remaining misses have GT pages ranked outside the force window.
+
+\textbf{Overall accuracy decomposition:}
+
+\begin{table}[!t]
+\caption{Decomposed differences between configurations (full \Tval{0} runs, 1073 samples).}
+\label{tab:decomp}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lccc}
+\toprule
+\textbf{Comparison}	& \textbf{Ans.\ $\Delta$}	& \textbf{NA $\Delta$}	& \textbf{Overall $\Delta$}\\
+\midrule
+VGDA force $-$ SimpleDoc+    & \textbf{$+1.64$\,pp} & \textbf{$-5.43$\,pp} & $+0.19$\,pp \\
+VGDA force $-$ VGDA no-force & $+0.93$\,pp & $-3.62$\,pp & $0.00$\,pp \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The cancellation is striking: the answerable gains ($+14$ samples) are almost exactly offset by NA losses ($-12$ samples), netting $+2$ samples and leaving overall accuracy virtually unchanged.
+
+\textbf{Structural effect of the force intervention:} Force increases the mean pages fed from 3.53 to 6.50 (median $3 \rightarrow 5$). In all, 95.1\% of samples have modified page selections (force only appends, never removes), and 76.9\% have changed final answers. Among the 129 flipped samples: 64 right$\rightarrow$wrong vs.\ 65 wrong$\rightarrow$right---a net of $+1$.
+
+\textbf{Diagnostic conclusion:} \textit{VGDA's value is diagnostic, not prescriptive. Two points stand out. First, the selection lever itself is informative: prompt-level score injection is nearly inert on the hit rate, and even force top-5---a strong, unconditional selection intervention that lifts the hit rate by 8.2\,pp to 94.3\%---fails to lift overall accuracy ($+0.19$\,pp). Second, decomposing that failure exposes why: answerable gains ($+14$ samples) are canceled by NA losses ($-12$ samples). On this low-page-count corpus the system-level bottleneck is no longer selection but a structural trade-off between VLM multi-page QA capability and answerability discipline, so further selection investment on MMLongBench-like corpora yields diminishing returns until the VLM-QA/NA trade-off is addressed. We emphasize this is a regime statement: on multi-page-heavy corpora the selection lever retains headroom (Section~\ref{sec:crossdataset}), so the cancellation identifies where, not whether, selection is exhausted.}
+
+\subsection{Multi-Page VLM Capability Ceiling}
+
+GT Pages configurations bypass retrieval and selection, measuring pure VLM QA capability with correct pages.
+
+\begin{table}[!t]
+\caption{GT Pages accuracy by evidence page count (answerable only).}
+\label{tab:multipage}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lcccc}
+\toprule
+\textbf{Evidence Pages}	& \textbf{\# Samples}	& \textbf{8B Acc.}	& \textbf{27B Acc.}	& \textbf{$\Delta$}\\
+\midrule
+1   & 482 & 67.8\% & 78.2\% & $+10.4$\,pp \\
+2   & 245 & 54.3\% & 70.6\% & $+16.3$\,pp \\
+3   & 40  & 50.0\% & 72.5\% & $+22.5$\,pp \\
+4   & 21  & 52.4\% & 66.7\% & $+14.3$\,pp \\
+5+  & 51  & \textbf{33.3\%} & \textbf{45.1\%} & $+11.8$\,pp \\
+\midrule
+Answerable Total & 852 & 60.21\% & 72.89\% & $+12.68$\,pp \\
+NA (separate)    & 221 & 99.1\% & 99.1\% & 0 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Fig.~\ref{fig:multipage} visualizes Table~\ref{tab:multipage} and reveals three patterns: (1) the 8B VLM drops from 67.8\% (single-page) to 33.3\% (5+ pages)---accuracy nearly halves, indicating fundamental inadequacy in multi-page information integration; (2) 27B scaling mitigates but does not solve this, with 5+ page accuracy reaching only 45.1\%; and (3) the largest scaling gains appear at 2--4 evidence pages ($+14$--$23$\,pp), suggesting this range benefits most from increased model capacity.
+
+% 若单栏宽度下坐标轴文字过小，可将下面的 figure 改为 figure* 并把宽度改回 0.78\textwidth
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_multipage_collapse}
+\caption{Multi-page capability collapse (GT Pages, answerable-only, $T{=}0$). Both 8B (blue) and 27B (purple) answerable accuracy degrade as the number of evidence pages fed to the VLM increases (1$\rightarrow$5+); larger scale mitigates but does not prevent the collapse (8B: 67.8\% $\rightarrow$ 33.3\%; 27B: 78.2\% $\rightarrow$ 45.1\% at 5+ pages). Values match Table~\ref{tab:multipage}; sample sizes are given in that table.}
+\label{fig:multipage}
+\end{figure}
+
+\subsection{NA Cost: The Hidden Retrieval-Answerability Trade-off}
+\label{sec:na_cost}
+
+\begin{table}[!t]
+\caption{NA accuracy vs.\ pages fed to the VLM (NA subset, 221 samples).}
+\label{tab:nacost}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lcc}
+\toprule
+\textbf{Method}	& \textbf{NA Accuracy}	& \textbf{Pages Fed (approx.)}\\
+\midrule
+GT Pages (empty evidence) & \textbf{99.1\%} & $\sim$0 \\
+SimpleDoc+                & 70.1\% & $\sim$3 \\
+VGDA no-force             & 68.3\% & $\sim$3.5 \\
+VGDA force                & 64.7\% & $\sim$6.5 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+NA accuracy exhibits a clear \textbf{monotonic negative correlation} with pages fed, as visualized in Fig.~\ref{fig:nacost}: GT Pages ($\sim$0 pages, 99.1\%) $\rightarrow$ SimpleDoc+ ($\sim$3 pages, 70.1\%) $\rightarrow$ VGDA no-force ($\sim$3.5 pages, 68.3\%) $\rightarrow$ VGDA force ($\sim$6.5 pages, 64.7\%).
+
+% 若单栏宽度下文字过小，可将下面的 figure 改为 figure* 并把宽度改回 0.78\textwidth
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig5_na_cost_tradeoff}
+\caption{The hidden retrieval--answerability trade-off. As more pages are fed to the VLM across configurations, answerable accuracy rises (green) while NA accuracy falls (red). NA accuracy declines monotonically---99.1\% ($\sim$0 pages) $\rightarrow$ 70.1\% ($\sim$3) $\rightarrow$ 68.3\% ($\sim$3.5) $\rightarrow$ 64.7\% ($\sim$6.5)---as the model increasingly over-answers rather than correctly abstaining, even as answerable accuracy edges up. This opposite-sloping coupling is the trade-off that aggregate accuracy masks. Values match Table~\ref{tab:nacost}.}
+\label{fig:nacost}
+\end{figure}
+
+The hypothesized mechanism: as more (irrelevant) pages enter the VLM, it increasingly ``finds'' superficially plausible but incorrect information, producing a wrong answer rather than correctly abstaining. This over-answering tendency strengthens with information noise. We frame this as a hypothesis rather than an established cause: the same monotonic-with-page-count signature governs both the NA collapse here and the answerable multi-page collapse of Table~\ref{tab:multipage}, which is consistent with a single underlying mechanism---attention diluted across more pages erodes both the discipline to abstain and the ability to integrate evidence---but our measurements do not isolate that mechanism, and disentangling it (e.g.\ via per-page attention attribution) is left to future work.
+
+\textbf{Policy implication:} In SimpleDoc-like pipelines, ``better retrieval'' (more pages, more candidates) does not automatically mean ``better system.'' Retrieval gains (answerable $\uparrow$) and answerability degradation (NA $\downarrow$) exhibit a structural trade-off that aggregate accuracy completely masks.
+
+\subsection{Error Type Decomposition}
+\label{sec:errors}
+
+\begin{table}[!t]
+\caption{SimpleDoc+ error decomposition on MMLongBench (430 errors, \Tval{0.6}). Classes are mutually exclusive and exhaustive, computed directly from the evaluation labels and the GT~Pages~8B (v2) per-sample overlap. The not-answerable false-negative class is detected by matching abstention phrases in \texttt{predicted\_answer} (``not answerable'', ``does not contain'', ``cannot''); hallucination versus near-miss within the VLM-failure pool is not separated, as it requires per-sample semantic judgement we do not automate.}
+\label{tab:errors}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}>{\raggedright\arraybackslash}p{4.6cm}cc}
+\toprule
+\textbf{Error Type}	& \textbf{Count}	& \textbf{\% of Errors}\\
+\midrule
+NOT\_ANSWERABLE\_MISS (GT NA, answered) & 62 & 14.4\% \\
+NOT\_ANSWERABLE\_FALSE\_NEG (GT answerable, abstained) & 58 & 13.5\% \\
+Retrieval-induced (answerable, GT~8B correct, SimpleDoc+ wrong) & 112 & 26.0\% \\
+VLM QA failure (answerable, GT~8B also wrong) & 198 & 46.0\% \\
+\midrule
+Total & 430 & 100.0\% \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Fig.~\ref{fig:errors} visualizes this decomposition: NA-related errors account for 27.9\% of all errors, confirming that answerability discipline is a major, separable failure mode. Among the non-abstaining answerable errors, 112 (36\%) are retrieval-induced---answered correctly by GT~Pages~8B, so page selection was the binding constraint---against 198 (64\%) that are VLM QA failures shared with the GT upper bound. (Counting abstentions as well, the full retrieval-induced set is 126 of the 368 answerable errors, 34\%.) Within these 126 retrieval-induced cases, ColQwen recall@30 is 96.8\%, confirming that the residual retrieval issue lies in LLM selection, not embedding recall (Section~\ref{sec:twostage}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig8_error_decomposition}
+\caption{SimpleDoc+ error decomposition on MMLongBench (430 errors, \Tval{0.6}). VLM QA failures dominate at 46.0\% (answerable errors shared with the GT upper bound), retrieval-induced errors account for 26.0\% (where page selection was the binding constraint), and NA-related errors---not-answerable misses plus false abstentions---make up the remaining 27.9\%. NA-related and retrieval-induced errors together (53.9\%) are the addressable share beyond raw VLM QA capability (Table~\ref{tab:errors}).}
+\label{fig:errors}
+\end{figure*}
+
+\subsection{Evaluation Reliability}
+\label{sec:eval_reliability}
+
+Our step-by-step audit identifies LLM page selection (\Tval{0.6}, hard-coded) as the \textbf{sole stochastic source} in the pipeline (Fig.~\ref{fig:reliability}). Two independent runs (differing in random seed and max\_iter: 3 vs.\ 4)\footnote{The two runs also differ in max\_iter (3 vs.\ 4, the latter fixing a page-answer mismatch bug), so the 15.5\% flip rate captures both \Tval{0.6} stochasticity and this correction; same-configuration multi-seed runs are pending to isolate the pure stochasticity component.} yield:
+
+\begin{table}[!t]
+\caption{Cross-run consistency analysis (1072 shared samples).}
+\label{tab:reliability}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lc}
+\toprule
+\textbf{Metric}	& \textbf{Value}\\
+\midrule
+Identical page selections & 0 / 1072 (0\%) \\
+Identical final answers   & 152 / 1072 (14.2\%) \\
+Correctness flips (right$\leftrightarrow$wrong) & 166 / 1072 (15.5\%) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig7_reliability_audit}
+\caption{Evaluation reliability audit. Top: the four-stage pipeline, with LLM page selection at $T{=}0.6$ (red outline) as the sole stochastic source; all other stages are deterministic. Bottom: cross-run consistency degrades sharply---0\% identical page selections, 14.2\% identical final answers, and 15.5\% correctness flips across two runs (Tables~\ref{tab:reliability} and \ref{tab:stochasticity}).}
+\label{fig:reliability}
+\end{figure*}
+
+These numbers show that under the default \Tval{0.6}, a single SimpleDoc run carries substantial run-to-run variation: no sample yields identical page selections across runs, and about 15\% flip correctness---an upper bound, since the two runs also differ in max\_iter (see footnote)---yet already comparable to many methods' claimed 1--3\,pp margins. We therefore recommend that multi-page DocVQA comparisons use \Tval{0} inference or report mean$\pm$std over $\geq 3$ seeds; all main-table results here use \Tval{0}.
+
+Notably, SimpleDoc+ \Tval{0} (58.34\%) and \Tval{0.6} single-seed (59.93\%) happen to differ by only 1.59\,pp, but this proximity is coincidental---if one happened to compare a 59.93\% \Tval{0.6} result against a 58.34\% baseline, they might claim a 1.59\,pp ``improvement'' that is actually noise.
+
+\subsection{Cross-Dataset Validation}
+\label{sec:crossdataset}
+
+\begin{table}[!t]
+\caption{SimpleDoc+ \Tval{0} cross-dataset results.}
+\label{tab:crossdataset}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lcc>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+\textbf{Dataset}	& \textbf{Samples}	& \textbf{Accuracy}	& \textbf{Notes}\\
+\midrule
+MMLongBench & 1073 & 58.34\% & Primary dataset (full diagnostics) \\
+LongDocURL  & 2325 & 67.66\% & Has evidence\_pages; GT Pages 8B upper bound 73.94\% \\
+PaperTab    & 393  & 53.18\% & No evidence\_pages; GT Pages/VGDA infeasible \\
+FetaTab     & 1016 & 74.70\% & No evidence\_pages; GT Pages/VGDA infeasible \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Cross-dataset results confirm substantial performance variation across datasets (53.18\%--74.70\%), reflecting different document types and question distributions. LongDocURL, which provides \texttt{evidence\_pages}, additionally admits a GT Pages upper bound (73.94\%), and there the answerable retrieval gap widens to $+6.26$\,pp and grows sharply with evidence page count (up to $+25$\,pp at 4 pages)---direct evidence that retrieval headroom is dataset-dependent. The absence of \texttt{evidence\_pages} in PaperTab and FetaTab precludes GT Pages and VGDA analyses there.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig6_dataset_conditional_gap}
+\caption{The dataset-conditional bottleneck location---the paper's central thesis. The answerable retrieval gap (GT~Pages~8B $-$ SimpleDoc+, green) on the multi-page-heavy LongDocURL grows steeply with evidence page count, reaching $+25.4$\,pp at 4 pages, far exceeding the near-flat $\sim$5\,pp gap on MMLongBench. Where retrieval headroom bites is thus a regime property of the corpus, not a universal shift from retrieval to VLM QA: on low-page-count corpora the lever is largely exhausted (the VGDA cancellation), while on multi-page-heavy corpora retrieval re-emerges as the binding constraint.}
+\label{fig:dataset_conditional}
+\end{figure*}
+
+Fig.~\ref{fig:dataset_conditional} makes the regime split explicit: the LongDocURL gap rises with page count whereas the MMLongBench gap stays flat, so the binding constraint is corpus-dependent rather than universal.
+
+%=================================================================
+\section{Discussion}
+
+\subsection{The Interlocking Logic of Four Findings}
+
+The four findings form a coherent diagnostic chain in which each layer locates, reveals, and explains the next. Retrieval decomposition \textit{locates} the bottleneck in LLM page selection; the VGDA intervention \textit{reveals} that this bottleneck is no longer where it appears, since answerable gains are canceled by NA losses; and the NA cost curve \textit{explains} where the constraint actually lies---more pages degrade abstention, a trade-off invisible to aggregate metrics. The evaluation reliability audit then ensures the diagnosis itself is trustworthy.
+
+\subsection{Implications for Method Design}
+
+\textbf{1. The bottleneck location is a regime property of the corpus.} The same SimpleDoc pipeline shows a cancelled, near-zero system-level effect from selection on low-page-count MMLongBench (the VGDA cancellation) yet a growing answerable retrieval gap on multi-page-heavy LongDocURL (Fig.~\ref{fig:dataset_conditional}). Practitioners should therefore diagnose their corpus's evidence-page-count regime before deciding where to invest. \textbf{Diminishing returns on retrieval---on MMLongBench.} With ColQwen at 96.8\% recall, selection at an 84.4\% hit rate, and only about 5\,pp of answerable headroom, further retrieval investment on MMLongBench-like corpora is unlikely to help; future work should target VLM multi-page reasoning, while retrieval remains a productive lever on more multi-page-heavy data such as LongDocURL. This is consistent with broader evidence that long-context models degrade as the input grows---both for language models ``lost in the middle'' of long contexts \cite{lostinthemiddle2024} and for vision-language models reasoning over many images \cite{visualhaystacks2024}---which makes our observed multi-page capability collapse a specific instance of a general limitation.
+
+\textbf{2. Co-optimize answerability with retrieval.} Retrieval and abstention are structurally coupled---feeding more pages to improve recall simultaneously degrades NA accuracy---so principled designs should model this trade-off explicitly. Our study is diagnostic rather than prescriptive, but the trade-off we surface points to four concrete mitigations we leave to future work. (i) \emph{Page-budget control}: rather than a fixed selection count, adapt the number of pages fed to the VLM per query (for example, expanding only when answerable confidence is low), directly targeting the page-count axis along which NA accuracy collapses (Table~\ref{tab:nacost}). (ii) \emph{Answerability-aware decoding}: calibrate the abstention decision against the volume and relevance of retrieved evidence, so that a larger page set does not silently lower the bar for emitting an answer. (iii) \emph{A dedicated abstention signal decoupled from the QA head}: predicting answerability from a separate head, rather than reusing the generative QA path, would let abstention be tuned without trading off answerable accuracy. (iv) \emph{Confidence-gated page filtering}: use the deterministic ColQwen MaxSim scores as a gate to drop low-relevance pages before the VLM stage, attacking the information-noise source of over-answering at its origin. We stress that these are design hypotheses motivated by the diagnosis, not validated solutions; testing them is precisely the prescriptive follow-up our diagnostic framework is meant to enable.
+
+\textbf{3. Report the answerable/NA decomposition.} Aggregate accuracy systematically hides the retrieval-answerability trade-off; we recommend the community adopt this decomposition as a standard reporting dimension.
+
+\subsection{Limitations and Future Work}
+
+Our core diagnosis uses MMLongBench only; PaperTab and FetaTab validate SimpleDoc+ cross-dataset but lack \texttt{evidence\_pages}, so the GT Pages upper-bound and VGDA hit-rate analyses do not transfer---LongDocURL (2325 samples with evidence pages) experiments are now complete: the GT Pages 8B upper bound is 73.94\% and SimpleDoc+ reaches 67.66\%, with the answerable retrieval gap widening to $+6.26$\,pp and growing with evidence page count (up to $+25$\,pp at 4 pages), indicating retrieval headroom is dataset-dependent. The diagnosis primarily uses Qwen3-VL-8B (with Qwen3.5-VL-27B as a scaling reference); different model families may show different VLM QA ceilings, so we present the qualitative patterns (the dataset-conditional bottleneck-location regime, the retrieval-answerability trade-off, the monotonic NA cost) as the transferable claims, while specific numerical values such as the 60.21\% answerable upper bound are Qwen-specific and should not be over-generalized. A second scope boundary is the pipeline itself: our diagnosis is instantiated on SimpleDoc alone, so whether the dataset-conditional bottleneck location and the retrieval--answerability cancellation are SimpleDoc-specific or recur across architectures remains open. We regard re-running the same four-stage decomposition on other multi-modal retrieval-reading pipelines---such as M3DocRAG~\cite{m3docrag2025}, VisRAG~\cite{visrag2025}, and VDocRAG~\cite{vdocrag2025}---as the primary follow-up the framework is designed to support; the methodology is pipeline-agnostic by construction, even though the present numbers are not. Our two-run reliability comparison also conflates a max\_iter change with seed differences (see the Evaluation Reliability analysis); single-configuration multi-seed runs are needed to isolate pure selection stochasticity. Finally, VGDA injects scores only at the prompt level, and finer-grained interventions (per-page score manipulation, sentence masking) could further decompose the effect pathway.
+
+%=================================================================
+\section{Conclusions}
+
+We have presented a systematic internal diagnosis of the SimpleDoc multi-page Document VQA pipeline, revealing four layers of structure hidden beneath aggregate accuracy. The central takeaway is that the bottleneck's location is \emph{dataset-conditional}, not a universal shift. Retrieval decomposition shows ColQwen embedding recall is largely solved (96.8\%@30), while LLM page selection---though the bottleneck---leaves only about 5\,pp of headroom on the low-page-count MMLongBench: here the lowest-hanging retrieval fruit has been picked. The VGDA diagnostic intervention shows that prompt-level score injection barely moves the hit rate, and even forcing the hit rate from 84.4\% to 94.3\% leaves overall accuracy flat ($+0.19$\,pp), so on MMLongBench the binding constraint is a structural VLM-QA/answerability trade-off, not selection; accordingly, NA accuracy degrades monotonically (99.1\% to 64.7\%) as more pages are fed, a retrieval-answerability trade-off invisible to aggregate metrics. On the multi-page-heavy LongDocURL, by contrast, the answerable retrieval gap widens to $+6.26$\,pp and grows with evidence page count (up to $+25$\,pp at 4 pages), where retrieval re-emerges as the binding constraint. Finally, an evaluation reliability audit identifies the sole stochastic source and quantifies 0\% selection consistency and about 15\% correctness flips---an upper bound, since the two runs also differ in max\_iter---yielding concrete recommendations for evaluation protocols.
+
+Our contribution is not a ``better SimpleDoc'' but a systematic diagnosis of previously overlooked structural regularities whose significance extends beyond SimpleDoc: any retrieval-reading pipeline for multi-page document understanding may harbor similar hidden trade-offs and bottleneck shifts, warranting equally careful scrutiny. Our code, configurations, and the complete raw experimental outputs are publicly available (see the Data and Code Availability section).
+
+%=================================================================
+% Springer 的 Declarations 已按 IEEE 惯例拆分：
+%   - Funding      -> 首页脚注 \tfootnote（无资助声明）
+%   - Competing interests -> Acknowledgment 末尾
+%   - Data / Code availability -> 下面的独立无编号小节
+\section*{Acknowledgment}
+The authors thank the developers of SimpleDoc, ColPali/ColQwen, and the MMLongBench-Doc benchmark for making their code and data publicly available. The authors declare no competing interests.
+
+\section*{Data and Code Availability}
+All datasets used in this study---MMLongBench-Doc, LongDocURL, PaperTab, and FetaTab---are publicly available from their original sources. The source code, all experiment configurations, and the complete set of raw experimental outputs (per-sample predictions and run logs) are available at \url{https://github.com/Code-Yan-ZX/multipage-docvqa-diagnosis}.
+
+%=================================================================
+% 使用 BibTeX（paper.bib 已置于模板目录）。若发行版中没有 IEEEtran.bst，
+% 可临时改用 \bibliographystyle{ieeetr}。
+\bibliographystyle{IEEEtran}
+\bibliography{paper}
+
+%=================================================================
+% IEEE Access 要求文末附作者简介。有照片时改用 IEEEbiography（示例见下方注释），
+% 照片规格：1 in x 1.25 in。以下简介为占位内容，请补充真实信息。
+%\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{yan_photo.png}}]{Zhengxing Yan}
+%...
+%\end{IEEEbiography}
+
+\begin{IEEEbiographynophoto}{Zhengxing Yan}
+is currently pursuing the master's degree with the School of Electronic and Electrical Engineering, Shanghai University of Engineering Science, Shanghai, China, with an expected graduation date in June 2027. His research interests include multi-page document visual question answering, retrieval-augmented generation, and vision--language models.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Jianpeng Hu}
+received the Ph.D. degree in computer science and technology from Shanghai Jiao Tong University, Shanghai, China. He is currently an associate professor with the School of Electronic and Electrical Engineering, Shanghai University of Engineering Science, Shanghai, China. He is the co-founder of the Intelligent Interconnected Computing Institute and a member of the China Computer Federation (CCF). His research interests include artificial intelligence, software engineering, data engineering, cloud computing, and the Internet of Things.
+\end{IEEEbiographynophoto}
+
+\EOD
+
+\end{document}

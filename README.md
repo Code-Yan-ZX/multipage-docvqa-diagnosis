@@ -30,11 +30,17 @@ Evaluator: **DeepSeek-Chat** (T=0), binary correctness prompt (verbatim from the
 |--------|----------|-----------------|---------|--------|
 | **GT Pages 27B** (upper bound) | **78.29%** (840/1073) | **72.89%** (621/852) | **99.10%** (219/221) | Golden evidence pages, 27B VLM |
 | **GT Pages 8B** (upper bound) | **68.22%** (732/1073) | **60.21%** (513/852) | **99.10%** (219/221) | Golden evidence pages, 8B VLM |
-| **SimpleDoc+** (our best) | **59.93%** (643/1073) | **56.81%** (484/852) | **71.95%** (159/221) | `max_iter=4`, retrieval T=0.6, ColQwen cache |
+| **SimpleDoc+** (main table) | **58.34%** (626/1073) | **55.28%** (471/852) | **70.14%** (155/221) | `max_iter=4`, retrieval **T=0** (deterministic), ColQwen cache |
+| SimpleDoc+ (T=0.6) | 59.93% (643/1073) | 56.81% (484/852) | 71.95% (159/221) | Reliability/error analyses only (single-seed T=0.6) |
 | VGDA MaxSim only | 58.53% (628/1073) | 56.92% (485/852) | 64.71% (143/221) | T=0, MaxSim scores in prompt, no force |
 | VGDA Full (force top-5) | 58.53% (628/1073) | 56.92% (485/852) | 64.71% (143/221) | Same + force top-5 MaxSim pages |
 | FB / CAAR | 57.60% | — | — | Multi-round retrieval + verification + QA |
 | SimpleDoc (original baseline) | 57.04% | — | — | `max_iter=3`, no retry |
+
+> Main-table numbers use deterministic `T=0` inference for the page-selection
+> stage (Table 3 of the paper). The `T=0.6` SimpleDoc+ run (59.93%) is retained
+> only for the single-seed subset-level and reliability analyses described in the
+> paper, following the Reviewer-2 request for a single inference caliber.
 
 ### LongDocURL (2325 samples)
 
@@ -49,7 +55,7 @@ Per-sample evaluation files and the cross-dataset summary live in [`outputs/expe
 
 ### Key findings
 
-- **VLM QA capability is the dominant bottleneck.** On answerable-only items, 8B→27B scaling gains **+15.50pp** (57.39% → 72.89%); the retrieval gap between SimpleDoc+ and GT-8B is only **+3.40pp**.
+- **VLM QA capability is the dominant bottleneck.** On answerable-only items, 8B→27B scaling gains **+12.68pp** (60.21% → 72.89%); the answerable retrieval gap between SimpleDoc+ and GT-8B is **+4.93pp** on MMLongBench (T=0), widening to **+6.27pp** on the multi-page-heavy LongDocURL.
 - **VGDA score injection changes retrieval output but not correctness.** Force top-5 changes 95.1% of selected pages and 76.9% of answers, for a net +1 correctness flip — zero accuracy gain.
 - **FB / CAAR underperforms SimpleDoc+ by 2.33pp.** Multi-round verification adds noise without recovering enough evidence.
 - **MMLongBench NA is the weak link for retrieval-based methods.** All GT methods hit 99.10% NA accuracy; SimpleDoc+ only reaches 71.95% — retrieval-based abstention is far from solved.

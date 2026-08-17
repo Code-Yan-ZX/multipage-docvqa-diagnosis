@@ -39,6 +39,12 @@ def parse_arguments():
                         help="Inject ColQwen MaxSim relevance scores into page selection prompt")
     parser.add_argument("--force_top5_maxsim", action="store_true", default=False,
                         help="Force-include top-5 MaxSim pages into selected pages (requires --use_maxsim_scores)")
+    parser.add_argument("--maxsim_budget_replace", action="store_true", default=False,
+                        help="Fixed-budget VGDA control: keep the page count equal to the LLM selection "
+                             "size, but replace the lowest-MaxSim selected pages with the highest-MaxSim "
+                             "candidate pages (requires --use_maxsim_scores). Reviewer 2, major point 3.")
+    parser.add_argument("--colqwen_url", type=str, default="http://127.0.0.1:8001",
+                        help="Base URL of the ColQwen embedding server (used with --use_maxsim_scores)")
     parser.add_argument("--retrieval_temperature", type=float, default=0.6,
                         help="Temperature for retrieval LLM (default 0.6, set 0 for deterministic)")
     parser.add_argument("--embeddings_dir", type=str, default="data/MMLongBench/embeddings",
